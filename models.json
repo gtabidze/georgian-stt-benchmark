@@ -465,11 +465,11 @@
    "documented_features_ka": {
     "diarization": "No for ka-GE: Chirp 3 diarization is GA in Batch/Recognize for select locales, but ka-GE row in supported-languages HTML does NOT mark diarization supported [25, 53]",
     "code_switching": "Yes: language_codes=['auto'] or multiple BCP-47 codes (e.g. ka-GE, en-US); Latin script output for English [VERIFY] [53]",
-    "word_timestamps": "Partial: supported in Recognize & BatchRecognize (docs warn of slight accuracy degradation); unsupported in StreamingRecognize [53]",
+    "word_timestamps": "Partial: supported in Recognize & BatchRecognize (docs warn of slight accuracy degradation); unsupported in StreamingRecognize; BatchRecognize limited to 20 min with word-level timestamps [53, 143]",
     "streaming_ka": "Yes (StreamingRecognize via gRPC) [53, 54]",
     "custom_vocab": "Yes: prompt-based Model Adaptation (PhraseSet) up to 1,000 biasing phrases/request (marked supported for ka-GE; ignores boost values) [25, 55]",
     "audio_events": "No",
-    "max_duration": "Sync: 1 min / 10 MB; Streaming: 5 min; Batch: 480 min (8 h, GCS required) [54]",
+    "max_duration": "Sync: 1 min / 10 MB; Streaming: 5 min; Batch: 60 min (1 h), or 20 min with word-level timestamps (GCS required) [54, 143]",
     "offline": "No (cloud API only)",
     "punctuation_casing": "Yes (Automatic punctuation marked supported for ka-GE) [25]",
     "data_retention": "Google Cloud standard terms: customer audio is not used to train Google models unless customer opts into Data Logging [56]"
@@ -478,16 +478,16 @@
     "stream_max": "5 minutes per StreamingRecognize gRPC stream (hard cap; 25 KB max per stream message; 60-min meeting requires >=12 endless-streaming reconnects) [54]",
     "stream_max_min": 5,
     "sync_max": "1 minute or 10 MB inline (hard cap) [54]",
-    "batch_max": "480 minutes (8 hours) via BatchRecognize (hard cap; requires GCS URI) [54]",
-    "batch_max_min": 480,
-    "chunking_diar": "Batch handles 30-90 min in one file (up to 8 h), but ka-GE has NO diarization; streaming requires client-side 5-min reconnect/overlap logic [25, 54]",
+    "batch_max": "60 minutes (1 hour) via BatchRecognize, or 20 minutes with word-level timestamps (hard cap; requires GCS URI) [54, 143]",
+    "batch_max_min": 60,
+    "chunking_diar": "Batch handles up to 60 min in one file; split recordings longer than 60 min, or longer than 20 min when word-level timestamps are enabled. ka-GE has NO diarization; streaming requires client-side 5-min reconnect/overlap logic [25, 54, 143]",
     "cloud_storage": "Yes: any audio >1 minute MUST be uploaded to Google Cloud Storage (gs://) for BatchRecognize [54]",
     "rate_limits": "Default per region (soft/adjustable): 201 sync RPM (50 in europe-west4), 106 batch RPM, 211 concurrent StreamingRecognize sessions per 5 min [54]",
     "latency": "Not published [VERIFY]",
     "regions_ka": "Regional/multi-regional endpoints REQUIRED (global endpoint unsupported): ka-GE on chirp_3 requires us-speech.googleapis.com or eu-speech.googleapis.com [25, 53]",
     "formats": "LINEAR16/PCM, FLAC, MP3, OGG_OPUS, WAV, MULAW, ALAW (8-48 kHz) [53]",
     "protocol": "gRPC (required for StreamingRecognize) and REST (Recognize / BatchRecognize) [54]",
-    "hard_caps": "Hard: 5 min streaming, 25 KB/stream msg, 1 min / 10 MB sync, 480 min batch, 1,000 adaptation phrases, no ka-GE diarization. Soft: 211 concurrent streams/5m, 106 batch RPM/region.",
+    "hard_caps": "Hard: 5 min streaming, 25 KB/stream msg, 1 min / 10 MB sync, 60 min batch (20 min with word-level timestamps), 1,000 adaptation phrases, no ka-GE diarization. Soft: 211 concurrent streams/5m, 106 batch RPM/region.",
     "engineering_note": "Strong read-speech contender in Tembra's unreproduced eval, but heavy engineering friction for meetings: ka-GE lacks speaker diarization, live meetings require an endless-streaming gRPC reconnect loop every 5 minutes, and post-meeting batch requires uploading every recording to GCS and targeting us/eu regional endpoints."
    }
   }
@@ -585,16 +585,16 @@
     "streaming_ka": "Yes: Real-time & Azure Transcribe Streaming both marked supported for ka-GE [27]",
     "custom_vocab": "Yes: Phrase List on RT (70k chars / ~5,000 phrases) & Fast (140k chars / ~10,000 phrases); not supported on Batch [44]",
     "audio_events": "No (speech transcription only)",
-    "max_duration": "Fast: <5 hours, <500 MB; Batch: up to 4 h with diarization [VERIFY exact batch cap without diarization]; Containers: 24 h [45]",
+    "max_duration": "Fast: <5 hours, <500 MB; Batch: up to 4 h (240 min) with diarization, 1 GB per file, no separate length cap listed without diarization; Containers: 24 h [45]",
     "offline": "Partial: disconnected/connected Docker Speech containers (enterprise gated) [42]",
     "punctuation_casing": "Yes (automatic punctuation & ITN; Plain text display for ka-GE) [27, 43]",
     "data_retention": "Standard S0 tier does not use customer audio to train Microsoft models; batch results stored up to timeToLiveHours (default 48 h) [43, 46]"
    },
    "operational_limits_meetings": {
-    "stream_max": "Continuous streaming via Speech SDK (WebSocket); no fixed 5-min hard cap documented, but client must handle network reconnects [VERIFY exact idle/max cap] [45]",
+    "stream_max": "Continuous streaming via Speech SDK (WebSocket); no general session cap documented, but real-time diarization is limited to 240 min per session and the client must handle network reconnects [45]",
     "stream_max_min": null,
     "sync_max": "Fast transcription REST: <5 hours and <500 MB (hard cap) [45]",
-    "batch_max": "Batch REST: up to 1,000 files/request; audio length w/ diarization [VERIFY exact cap on S0] (containers: 24 h) [45]",
+    "batch_max": "Batch REST: up to 1,000 files/request, 1 GB per file; 240 min per file with diarization (containers: 24 h) [45]",
     "batch_max_min": 300,
     "chunking_diar": "No chunking needed for 30-90 min meetings on Fast (<5 h, <500 MB) or Batch; speaker labels stay unified within one file [45]",
     "cloud_storage": "Fast transcription: No (direct multipart POST). Batch REST: Yes (Azure Blob Storage / SAS URI) [43, 45]",
@@ -603,7 +603,7 @@
     "regions_ka": "Standard Azure Speech regions (e.g. East US, West Europe); regional endpoint required per resource key [27]",
     "formats": "WAV/PCM, MP3, OGG/OPUS, FLAC, WMA, AAC, AMR (8-48 kHz) [45]",
     "protocol": "REST (Fast & Batch), WebSocket via Speech SDK (C++/C#/Python/JS/Java), Speech CLI [43, 45]",
-    "hard_caps": "Hard: Fast <5 h & <500 MB; Phrase List 70k chars RT / 140k chars Fast (none on Batch); 35 speakers platform max. Soft/default: 600 RPM shared (raisable), 1,000 files/batch.",
+    "hard_caps": "Hard: Fast <5 h & <500 MB; Batch 1 GB per file, 4 h (240 min) with diarization; real-time diarization 4 h (240 min) [45]; Phrase List 70k chars RT / 140k chars Fast (none on Batch); 35 speakers platform max. Soft/default: 600 RPM shared (raisable), 1,000 files/batch.",
     "engineering_note": "Azure Fast Transcription (<5 h, <500 MB, direct upload, phrase lists, no Blob staging) is well-engineered for 30-90 min meetings, and ka-GE has full real-time + multilingual post-stream refinement ticks. Two blockers must be verified before adopting: actual Georgian WER (not run) and whether ka-GE supports diarization."
    }
   }
@@ -667,25 +667,25 @@
     "streaming_ka": "Yes (batch & streaming, except 5 excluded AWS regions) [28]",
     "custom_vocab": "Yes: Custom Vocabulary (acronyms/terms) supported for ka-GE in batch & streaming; Custom Language Models NOT supported for ka-GE [28]",
     "audio_events": "No",
-    "max_duration": "4 hours, 2 GB (batch S3); 4 hours per stream [VERIFY current streaming max] [47, 50]",
+    "max_duration": "Batch: maximum audio file length 28,800 s (8 h), 2 GB [137]; streaming: open connections up to 8 h [144]",
     "offline": "No (cloud API only)",
     "punctuation_casing": "Yes (automatic punctuation); Transcribing numbers (ITN) marked 'no' for ka-GE [28]",
     "data_retention": "AWS may use audio to improve AI services UNLESS customer configures an AWS Organizations AI services opt-out policy [51]"
    },
    "operational_limits_meetings": {
-    "stream_max": "4 hours per streaming session (hard cap [VERIFY]); presigned WebSocket URL expires in 300 s (5 min) for initial handshake [50, 52]",
-    "stream_max_min": 240,
+    "stream_max": "Open connections up to 8 h [144]; presigned WebSocket URL expires in 300 s (5 min) for initial handshake [50, 52]",
+    "stream_max_min": 480,
     "sync_max": "No sync file endpoint (batch jobs via S3 only; streaming for real-time) [50]",
-    "batch_max": "4 hours / 2 GB per S3 media file (hard cap [VERIFY exact 2026 quota]) [50]",
-    "batch_max_min": 240,
-    "chunking_diar": "No chunking needed for 30-90 min meetings (fits inside 4 h cap); unified speaker labels within one job [47]",
+    "batch_max": "Maximum audio file length 28,800 s (8 h) / 2 GB per S3 media file (hard quota) [137]",
+    "batch_max_min": 480,
+    "chunking_diar": "No chunking needed for 30-90 min meetings (fits inside the 8 h cap); unified speaker labels within one job [47]",
     "cloud_storage": "Yes: Batch requires uploading media to Amazon S3 first and polling StartTranscriptionJob [50]",
     "rate_limits": "Default soft quotas (raisable): concurrent batch jobs & streaming connections vary by region [VERIFY exact default] [50]",
     "latency": "Not published [VERIFY]",
     "regions_ka": "Regional AWS endpoints; ka-GE streaming NOT available in af-south-1, ap-northeast-1, ap-southeast-5, ap-southeast-7, cn-northwest-1 [28]",
     "formats": "Batch: MP3, MP4, WAV, FLAC, AMR, OGG, WebM (8-48 kHz); Streaming: PCM, FLAC, Opus [50]",
     "protocol": "Batch: REST / AWS SDK (SigV4) + S3; Streaming: HTTP/2 or WebSocket (presigned SigV4 URL) [50, 52]",
-    "hard_caps": "Hard: 4 h / 2 GB batch, 4 h streaming, 300 s WS presign TTL, MaxSpeakerLabels 2-10 [VERIFY if 30], no PII/Call Analytics/CLM/ITN for ka-GE. Soft: concurrent jobs/streams [VERIFY].",
+    "hard_caps": "Hard: 8 h (28,800 s) / 2 GB batch [137], streaming up to 8 h [144], 300 s WS presign TTL, MaxSpeakerLabels 2-10 [VERIFY if 30], no PII/Call Analytics/CLM/ITN for ka-GE. Soft: concurrent jobs/streams [VERIFY].",
     "engineering_note": "Handles 30-90 min meetings without chunking in both streaming and batch, and supports ka-GE + en-US multi-language ID. However, batch requires S3 staging + job polling, SigV4 auth adds client complexity, ka-GE lacks number ITN and PII redaction, and Georgian WER is unmeasured."
    }
   }
@@ -753,7 +753,7 @@
     "data_retention": "Deepgram Terms allow using content to improve services (Model Improvement Program); opt-out / zero retention requires eligible plan [VERIFY] [29]"
    },
    "operational_limits_meetings": {
-    "stream_max": "No fixed short duration cap documented [VERIFY]; requires KeepAlive control messages during silence [58]",
+    "stream_max": "Maximum streaming session duration is not stated in the docs; idle connections close after timeouts, so KeepAlive control messages are needed during silence [58, 146]",
     "stream_max_min": null,
     "sync_max": "2 GB file / 10 min server processing timeout (hard cap; returns HTTP 504; typical 60-90 min audio finishes well under 10 min) [58]",
     "batch_max": "2 GB / 10 min processing timeout (hard cap; synchronous HTTP response or callback URL) [58]",
@@ -1022,17 +1022,17 @@
     "streaming_ka": "Via Realtime API WebSocket (/v1/realtime/transcription_sessions); ka support [VERIFY] [65]",
     "custom_vocab": "Partial: free-text prompt parameter (224-token window on whisper-1); no dedicated keyterm list [65]",
     "audio_events": "No",
-    "max_duration": "25 MB hard file-size cap per upload (~25-30 min MP3 at 128 kbps) [31]",
+    "max_duration": "25 MB hard file-size cap per upload (about 26 min of 128 kbps MP3; this duration is an estimate, not a cap) [31]",
     "offline": "No (API; open Whisper weights are separate and Apache-2.0/MIT)",
     "punctuation_casing": "Yes (automatic punctuation & casing) [31]",
     "data_retention": "OpenAI API does not train on API data by default; standard abuse-monitoring retention up to 30 days (ZDR eligible on Enterprise) [31]"
    },
    "operational_limits_meetings": {
-    "stream_max": "Realtime transcription WebSocket session cap [VERIFY] (historically 30 min; requires reconnect for 60-90 min calls) [65]",
+    "stream_max": "Maximum duration of a realtime transcription session is not stated in the docs [65]. The Realtime conversations guide caps a Realtime session at 60 minutes [145]; whether this applies to transcription is not stated in the docs checked.",
     "stream_max_min": 30,
-    "sync_max": "25 MB file upload (hard cap; ~25-30 min at 128 kbps MP3 or ~13 min at 16 kHz mono WAV) [31]",
+    "sync_max": "25 MB file upload (hard cap; about 26 min at 128 kbps MP3 or about 13 min at 16 kHz mono WAV; these durations are estimates, not caps) [31]",
     "batch_max": "25 MB per file (hard cap; no long-file async audio endpoint) [31]",
-    "batch_max_min": 25,
+    "batch_max_min": 26,
     "chunking_diar": "YES: 30-90 min meetings MUST be compressed or chunked under 25 MB; diarization requires separate gpt-4o-transcribe-diarize and does not preserve speaker IDs across manual chunks [31, 65]",
     "cloud_storage": "No (direct multipart upload only, <=25 MB) [31]",
     "rate_limits": "Tier-based RPM/audio-min quotas [VERIFY exact Tier 1 RPM]",
@@ -1104,32 +1104,32 @@
     "sla": "partial"
    },
    "documented_features_ka": {
-    "diarization": "Yes (diarization_mode='speaker'): up to 8 speakers (3+ speakers marked experimental); max 30 min (15 min in earlier docs) [26, 64]",
+    "diarization": "Yes (diarization_mode='speaker'): up to 8 speakers (3+ speakers marked experimental); diarization supports recordings up to 15 minutes [64]",
     "code_switching": "Yes: automatic intra- and inter-sentence code-switching across 85+ languages without manual config; Latin script for English [VERIFY] [64]",
-    "word_timestamps": "Yes (timestamp_granularities; docs warn enabling may reduce accuracy; caps audio at 30 min) [64]",
+    "word_timestamps": "Yes (timestamp_granularities; word timestamps supported on recordings up to 8 hours) [64]",
     "streaming_ka": "Via Live variant (gemini-transcribe-live-1); ka-specific live support [VERIFY] [26]",
     "custom_vocab": "Yes: custom vocabulary prompting up to 1,000 phrases [64]",
     "audio_events": "No [VERIFY]",
-    "max_duration": "60 min standard unary request; 30 min when diarization or word timestamps enabled (hard cap) [64]",
+    "max_duration": "Up to 8 hours per request; up to 15 minutes when diarization is enabled [64]",
     "offline": "No (cloud API only)",
     "punctuation_casing": "Yes (automatic punctuation & casing) [64]",
     "data_retention": "Paid tier: NOT used to improve Google products. Free tier: Google trains on submitted audio (do not use for meetings) [26]"
    },
    "operational_limits_meetings": {
-    "stream_max": "Live variant exists (gemini-transcribe-live-1); max WebSocket session duration [VERIFY] [26]",
-    "stream_max_min": null,
-    "sync_max": "60 min standard; 30 min with diarization or word timestamps (hard cap) [64]",
-    "batch_max": "60 min standard / 30 min w/ diarization or timestamps (hard cap on unary API; async batch limit [VERIFY]) [64]",
-    "batch_max_min": 30,
-    "chunking_diar": "YES: 60-90 min meetings MUST be chunked (<=30 min) if diarization or word timestamps are enabled; speaker IDs (spk_1, spk_2) will NOT stay consistent across separate chunks [64]",
+    "stream_max": "Live variant exists (gemini-transcribe-live-1); live sessions support continuous streaming for up to 10 minutes [141]",
+    "stream_max_min": 10,
+    "sync_max": "Up to 8 hours per request; up to 15 minutes with diarization [64]",
+    "batch_max": "Up to 8 hours per request; up to 15 minutes with diarization; background mode recommended for 1-8 hour recordings [64]",
+    "batch_max_min": 15,
+    "chunking_diar": "YES: 30-90 min meetings MUST be chunked (<=15 min) if diarization is enabled; speaker IDs (spk_1, spk_2) will NOT stay consistent across separate chunks [64]",
     "cloud_storage": "No GCS bucket required for standard use (inline or Gemini File API upload) [64]",
     "rate_limits": "Tier-based RPM/TPM quotas [VERIFY exact standard-tier RPM]",
     "latency": "Not published [VERIFY]",
     "regions_ka": "Gemini API global endpoint; Paid Services required for EEA/UK/Switzerland users [26]",
     "formats": "WAV, MP3, AAC, FLAC, OGG, AIFF [64]",
     "protocol": "REST (Interactions API) & WebSocket (Live), Google GenAI SDKs [64]",
-    "hard_caps": "Hard: 60 min unary (30 min w/ diarization or word timestamps), 8 speakers max (3+ experimental), 1,000 vocab phrases. Soft: tier RPM/TPM [VERIFY].",
-    "engineering_note": "Attractive price (~$0.19/h) and zero-config code-switching, but a hard 30-minute ceiling with diarization/timestamps (and 3+ speakers still experimental) forces client-side chunking on every 45-90 min meeting, breaking speaker-label continuity across chunks."
+    "hard_caps": "Hard: 8 h per request (15 min w/ diarization), Live 10 min per session, 8 speakers max (3+ experimental), 1,000 vocab phrases. Soft: tier RPM/TPM [VERIFY].",
+    "engineering_note": "Attractive price (~$0.19/h) and zero-config code-switching, but a 15-minute limit with diarization forces client-side chunking on every 45-90 min meeting, breaking speaker-label continuity across chunks."
    }
   }
  },
@@ -1193,7 +1193,7 @@
     "streaming_ka": "Partial: Windows live-transcribe desktop app exists; public API is async polling only (5-min worker pickup cycle) [32]",
     "custom_vocab": "No (not documented in API reference) [32]",
     "audio_events": "No [32]",
-    "max_duration": "[VERIFY] (not stated on API page) [32]",
+    "max_duration": "Maximum audio duration is not stated in the docs; uploads are limited to 7 MB [32]",
     "offline": "No (cloud API) [32]",
     "punctuation_casing": "Yes (correction=none, spoken verbatim+punct, or default grammar-corrected) [32]",
     "data_retention": "[VERIFY] (no public commercial/retention terms found) [32]"
@@ -1202,16 +1202,16 @@
     "stream_max": "Not supported on public HTTP API (async job polling only; 5-min worker pickup cycle) [32]",
     "stream_max_min": 0,
     "sync_max": "No sync endpoint (POST job + GET poll every 15-30 s; allow ~8 min) [32]",
-    "batch_max": "[VERIFY] (file size and duration caps not published) [32]",
+    "batch_max": "7 MB max upload; formats wav, mp3, ogg, flac, m4a, webm; maximum audio duration is not stated in the docs [32]",
     "batch_max_min": null,
-    "chunking_diar": "No diarization; max file length before chunking [VERIFY] [32]",
+    "chunking_diar": "No diarization; uploads limited to 7 MB (about 4 min of uncompressed 16 kHz mono WAV; longer when compressed) [32]",
     "cloud_storage": "No (direct HTTP POST upload) [32]",
     "rate_limits": "Rate-limited (exact RPM [VERIFY]; 24-h auth token expiry, no refresh endpoint) [32]",
     "latency": "Batch worker starts in seconds to 5 min; most jobs finish <1 min once started (vendor-reported) [32]",
     "regions_ka": "Single vendor endpoint (asr.ge) [32]",
     "formats": "Standard audio files [VERIFY exact format list] [32]",
     "protocol": "REST (async POST + GET polling, Bearer token) [32]",
-    "hard_caps": "Hard: 24-h token TTL, 5-min batch pickup cadence, segment-only timestamps. Max file/duration/RPM [VERIFY].",
+    "hard_caps": "Hard: 24-h token TTL, 5-min batch pickup cadence, segment-only timestamps. 7 MB upload; maximum audio duration not stated in the docs. RPM [VERIFY].",
     "engineering_note": "Purpose-built Georgian batch API with verbatim vs. grammar-corrected modes, but lacks speaker diarization, word-level timestamps, streaming API, and public commercial integration/retention terms."
    }
   }

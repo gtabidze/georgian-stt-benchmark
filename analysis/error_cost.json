@@ -264,10 +264,10 @@
       },
       "semantic": {
         "number": {
-          "rate": 0.189983,
-          "ci_low": 0.134535,
-          "ci_high": 0.246237,
-          "errors": 110,
+          "rate": 0.177893,
+          "ci_low": 0.124542,
+          "ci_high": 0.236212,
+          "errors": 103,
           "total": 579
         },
         "proper_name": {
@@ -292,10 +292,10 @@
           "total": 15802
         },
         "critical": {
-          "rate": 0.153546,
-          "ci_low": 0.120108,
-          "ci_high": 0.188696,
-          "errors": 197,
+          "rate": 0.14809,
+          "ci_low": 0.115662,
+          "ci_high": 0.183077,
+          "errors": 190,
           "total": 1283
         }
       }
@@ -347,10 +347,10 @@
       },
       "semantic": {
         "number": {
-          "rate": 0.288428,
-          "ci_low": 0.219177,
-          "ci_high": 0.358114,
-          "errors": 167,
+          "rate": 0.274611,
+          "ci_low": 0.205446,
+          "ci_high": 0.345267,
+          "errors": 159,
           "total": 579
         },
         "proper_name": {
@@ -375,10 +375,10 @@
           "total": 15802
         },
         "critical": {
-          "rate": 0.231489,
-          "ci_low": 0.189597,
-          "ci_high": 0.273519,
-          "errors": 297,
+          "rate": 0.225253,
+          "ci_low": 0.183737,
+          "ci_high": 0.267245,
+          "errors": 289,
           "total": 1283
         }
       }
@@ -513,10 +513,10 @@
       },
       "semantic": {
         "number": {
-          "rate": 0.238342,
-          "ci_low": 0.175826,
-          "ci_high": 0.302376,
-          "errors": 138,
+          "rate": 0.19171,
+          "ci_low": 0.131822,
+          "ci_high": 0.251974,
+          "errors": 111,
           "total": 579
         },
         "proper_name": {
@@ -527,9 +527,9 @@
           "total": 575
         },
         "latin_term": {
-          "rate": 1,
-          "ci_low": 1,
-          "ci_high": 1,
+          "rate": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
           "errors": 129,
           "total": 129
         },
@@ -541,10 +541,10 @@
           "total": 15802
         },
         "critical": {
-          "rate": 0.28371,
-          "ci_low": 0.23726,
-          "ci_high": 0.330388,
-          "errors": 364,
+          "rate": 0.262666,
+          "ci_low": 0.214455,
+          "ci_high": 0.310235,
+          "errors": 337,
           "total": 1283
         }
       }
@@ -596,10 +596,10 @@
       },
       "semantic": {
         "number": {
-          "rate": 0.331606,
-          "ci_low": 0.261884,
-          "ci_high": 0.402034,
-          "errors": 192,
+          "rate": 0.319516,
+          "ci_low": 0.251497,
+          "ci_high": 0.387427,
+          "errors": 185,
           "total": 579
         },
         "proper_name": {
@@ -610,9 +610,9 @@
           "total": 575
         },
         "latin_term": {
-          "rate": 1,
-          "ci_low": 1,
-          "ci_high": 1,
+          "rate": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
           "errors": 129,
           "total": 129
         },
@@ -624,10 +624,10 @@
           "total": 15802
         },
         "critical": {
-          "rate": 0.330475,
-          "ci_low": 0.283757,
-          "ci_high": 0.380339,
-          "errors": 424,
+          "rate": 0.325019,
+          "ci_low": 0.278572,
+          "ci_high": 0.375101,
+          "errors": 417,
           "total": 1283
         }
       }
@@ -679,10 +679,10 @@
       },
       "semantic": {
         "number": {
-          "rate": 0.305699,
-          "ci_low": 0.238683,
-          "ci_high": 0.377851,
-          "errors": 177,
+          "rate": 0.288428,
+          "ci_low": 0.223244,
+          "ci_high": 0.359523,
+          "errors": 167,
           "total": 579
         },
         "proper_name": {
@@ -707,10 +707,10 @@
           "total": 15802
         },
         "critical": {
-          "rate": 0.311769,
-          "ci_low": 0.270224,
-          "ci_high": 0.357056,
-          "errors": 400,
+          "rate": 0.303975,
+          "ci_low": 0.261659,
+          "ci_high": 0.349145,
+          "errors": 390,
           "total": 1283
         }
       }
@@ -861,7 +861,7 @@
         "latin_term": {
           "rate": 0.953488,
           "ci_low": 0.903996,
-          "ci_high": 1,
+          "ci_high": 1.0,
           "errors": 123,
           "total": 129
         },
@@ -928,10 +928,10 @@
       },
       "semantic": {
         "number": {
-          "rate": 0.683938,
-          "ci_low": 0.627979,
-          "ci_high": 0.744056,
-          "errors": 396,
+          "rate": 0.682211,
+          "ci_low": 0.626248,
+          "ci_high": 0.742461,
+          "errors": 395,
           "total": 579
         },
         "proper_name": {
@@ -942,9 +942,9 @@
           "total": 575
         },
         "latin_term": {
-          "rate": 1,
-          "ci_low": 1,
-          "ci_high": 1,
+          "rate": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
           "errors": 129,
           "total": 129
         },
@@ -956,10 +956,10 @@
           "total": 15802
         },
         "critical": {
-          "rate": 0.641465,
-          "ci_low": 0.603537,
-          "ci_high": 0.680326,
-          "errors": 823,
+          "rate": 0.640686,
+          "ci_low": 0.6031,
+          "ci_high": 0.679597,
+          "errors": 822,
           "total": 1283
         }
       }

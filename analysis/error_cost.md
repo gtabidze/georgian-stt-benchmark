@@ -12,7 +12,7 @@ Word Error Rate (WER) treats every mistake equally: dropping a filler particle c
 When we separate critical tokens from ordinary Georgian words, the apparent tie at the top of the WER leaderboard breaks apart:
 
 1. **Overall WER hides a 2.2× gap on critical tokens between tied leaders.** GigaAM Multilingual v2 (8.46% WER [7.5–9.4%]) and ElevenLabs Scribe v3 (7.21% WER [6.5–7.9%]) have overlapping WER confidence intervals and GigaAM is slightly lower on ordinary Georgian words (5.25% vs 5.96%). Yet on **strict critical tokens**, GigaAM's error rate is **33.2% [28.4–37.9%]** — more than double Scribe v3's **15.4% [12.1–18.9%]** (non-overlapping CIs).
-2. **The gap survives even when number formatting is forgiven.** In **semantic mode** (crediting Georgian number words like `ასი` as equivalent to `100`), Scribe v3 (13.6% [10.4–17.0%]) and Scribe v2 (15.4% [12.0–18.9%]) tie for Tier 1, while GigaAM sits at **23.1% [19.0–27.4%]** — still non-overlapping. GigaAM still has **28.8%** semantic number error (deleted/garbled years) vs Scribe v3's **15.5%**, and **75.2%** Latin-term error vs **41.9%**.
+2. **The gap survives even when number formatting is forgiven.** In **semantic mode** (crediting Georgian number words like `ასი` as equivalent to `100`), Scribe v3 (13.6% [10.4–17.0%]) and Scribe v2 (14.8% [11.6–18.3%]) tie for Tier 1, while GigaAM sits at **22.5% [18.4–26.7%]** — still non-overlapping. GigaAM still has **27.5%** semantic number error (deleted/garbled years) vs Scribe v3's **15.5%**, and **75.2%** Latin-term error vs **41.9%**.
 3. **Every open-weights model misses more than 2 in 5 critical tokens (strict).** TinyASR-ka (40.9%), lukab FastConformer (41.9%), NVIDIA FastConformer (42.4%), lukab OmniASR 1B (42.6%), and MMS-1B-all (42.2%) all tie in the 41–43% critical-token error band despite spanning 13.7% to 25.3% overall WER. Georgian-only CTC/Conformer models (lukab FastConformer, NVIDIA FastConformer, XLSR-53) score **100.0% error** on Latin-script terms because they have no Latin output vocabulary.
 4. **Errors survive directly into meeting notes (exploratory, n=20).** Across 20 number- and name-rich FLEURS sentences (73 spoken critical facts), a general-purpose LLM summarizer following a fixed Brano-style prompt produced wrong or missing facts in **2/20 notes (2.7% of facts)** from Scribe v3, **8/20 notes (16.4% of facts)** from GigaAM v2, and **13/20 notes (34.2% of facts)** from TinyASR-ka.
 
@@ -54,28 +54,28 @@ For each model, normalized hypotheses are aligned to normalized references with 
 | Model | Overall WER | Critical (Strict) | Critical (Semantic) | Numbers (Strict) | Numbers (Semantic) | Proper Names | Latin Terms | Other Words |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | ElevenLabs Scribe v3 | 7.2% [6.5–7.9%] | 15.4% [12.1–18.9%] | 13.6% [10.4–17.0%] | 19.7% [14.2–25.4%] | 15.5% [10.7–21.1%] | 5.2% [3.0–7.6%] | 41.9% [25.0–59.4%] | 6.0% |
-| ElevenLabs Scribe v2 | 8.9% [8.2–9.6%] | 21.4% [17.7–25.3%] | 15.4% [12.0–18.9%] | 32.3% [25.6–39.3%] | 19.0% [13.5–24.6%] | 6.3% [3.9–9.0%] | 39.5% [22.0–57.6%] | 7.0% |
-| GigaAM Multilingual v2 | 8.5% [7.5–9.4%] | 33.2% [28.4–37.9%] | 23.1% [19.0–27.4%] | 51.1% [42.1–58.9%] | 28.8% [21.9–35.8%] | 5.7% [3.2–8.5%] | 75.2% [61.2–88.7%] | 5.2% |
+| ElevenLabs Scribe v2 | 8.9% [8.2–9.6%] | 21.4% [17.7–25.3%] | 14.8% [11.6–18.3%] | 32.3% [25.6–39.3%] | 17.8% [12.5–23.6%] | 6.3% [3.9–9.0%] | 39.5% [22.0–57.6%] | 7.0% |
+| GigaAM Multilingual v2 | 8.5% [7.5–9.4%] | 33.2% [28.4–37.9%] | 22.5% [18.4–26.7%] | 51.1% [42.1–58.9%] | 27.5% [20.5–34.5%] | 5.7% [3.2–8.5%] | 75.2% [61.2–88.7%] | 5.2% |
 | TinyASR-ka | 13.7% [12.7–14.7%] | 40.9% [36.4–45.5%] | 34.7% [30.2–39.1%] | 53.2% [46.6–60.1%] | 39.4% [32.6–46.3%] | 18.6% [14.5–23.6%] | 85.3% [71.8–96.9%] | 10.6% |
-| lukab FastConformer-ka | 14.8% [13.6–16.0%] | 41.9% [36.8–46.9%] | 28.4% [23.7–33.0%] | 53.9% [45.5–61.6%] | 23.8% [17.6–30.2%] | 16.9% [12.7–21.7%] | 100.0% [100.0–100.0%] | 10.4% |
-| NVIDIA FastConformer-ka | 15.5% [14.3–16.7%] | 42.4% [37.3–47.1%] | 33.0% [28.4–38.0%] | 53.9% [45.4–61.4%] | 33.2% [26.2–40.2%] | 17.9% [13.8–22.9%] | 100.0% [100.0–100.0%] | 11.6% |
-| lukab OmniASR CTC 1B | 18.6% [17.5–19.7%] | 42.6% [38.0–47.1%] | 31.2% [27.0–35.7%] | 56.0% [47.5–63.9%] | 30.6% [23.9–37.8%] | 18.1% [13.7–22.5%] | 92.2% [86.1–97.9%] | 15.0% |
+| lukab FastConformer-ka | 14.8% [13.6–16.0%] | 41.9% [36.8–46.9%] | 26.3% [21.4–31.0%] | 53.9% [45.5–61.6%] | 19.2% [13.2–25.2%] | 16.9% [12.7–21.7%] | 100.0% [100.0–100.0%] | 10.4% |
+| NVIDIA FastConformer-ka | 15.5% [14.3–16.7%] | 42.4% [37.3–47.1%] | 32.5% [27.9–37.5%] | 53.9% [45.4–61.4%] | 32.0% [25.1–38.7%] | 17.9% [13.8–22.9%] | 100.0% [100.0–100.0%] | 11.6% |
+| lukab OmniASR CTC 1B | 18.6% [17.5–19.7%] | 42.6% [38.0–47.1%] | 30.4% [26.2–34.9%] | 56.0% [47.5–63.9%] | 28.8% [22.3–36.0%] | 18.1% [13.7–22.5%] | 92.2% [86.1–97.9%] | 15.0% |
 | Meta MMS-1B-all | 25.3% [24.1–26.5%] | 42.2% [38.0–47.4%] | 40.7% [36.3–45.6%] | 48.7% [42.3–55.3%] | 45.3% [39.0–52.0%] | 24.5% [20.5–29.0%] | 92.2% [85.2–98.6%] | 22.5% |
 | OmniASR CTC 300M | 34.7% [33.5–35.9%] | 56.0% [51.7–60.6%] | 54.1% [50.0–58.5%] | 67.0% [60.6–73.9%] | 62.7% [56.5–69.1%] | 36.2% [31.6–41.8%] | 95.3% [90.4–100.0%] | 31.2% |
-| XLSR-53 Georgian | 52.0% [50.6–53.4%] | 69.9% [66.4–73.6%] | 64.1% [60.4–68.0%] | 81.2% [76.1–86.0%] | 68.4% [62.8–74.4%] | 51.8% [46.7–56.9%] | 100.0% [100.0–100.0%] | 48.2% |
+| XLSR-53 Georgian | 52.0% [50.6–53.4%] | 69.9% [66.4–73.6%] | 64.1% [60.3–68.0%] | 81.2% [76.1–86.0%] | 68.2% [62.6–74.2%] | 51.8% [46.7–56.9%] | 100.0% [100.0–100.0%] | 48.2% |
 
 ### Tie Tiers (95% 350-Cluster CI Overlap)
 
 - **Overall WER Tier 1 (tied):** ElevenLabs Scribe v3 (7.21% [6.5–7.9%]) and GigaAM Multilingual v2 (8.46% [7.5–9.4%]) overlap; GigaAM also overlaps Scribe v2 (8.88% [8.2–9.6%]).
 - **Strict Critical-Token Tier 1 (tied):** ElevenLabs Scribe v3 (15.4% [12.1–18.9%]) and Scribe v2 (21.4% [17.7–25.3%]).
 - **Strict Critical-Token Tier 2 (tied):** GigaAM Multilingual v2 (33.2% [28.4–37.9%]) is **non-overlapping with Scribe v3** (+17.8 pp gap) and overlaps TinyASR-ka (40.9% [36.4–45.5%]), lukab FastConformer (41.9% [36.8–46.9%]), and NVIDIA FastConformer (42.4% [37.3–47.1%]); those three in turn overlap MMS-1B-all (42.2%) and lukab OmniASR 1B (42.6%).
-- **Semantic Critical-Token Tier 1 (tied):** Scribe v3 (13.6% [10.4–17.0%]) and Scribe v2 (15.4% [12.0–18.9%]).
-- **Semantic Critical-Token Tier 2 (tied):** GigaAM v2 (23.1% [19.0–27.4%]) and lukab FastConformer (28.4% [23.7–33.0%]) — both **non-overlapping with Scribe v3**.
+- **Semantic Critical-Token Tier 1 (tied):** Scribe v3 (13.6% [10.4–17.0%]) and Scribe v2 (14.8% [11.6–18.3%]).
+- **Semantic Critical-Token Tier 2 (tied):** GigaAM v2 (22.5% [18.4–26.7%]) and lukab FastConformer (26.3% [21.4–31.0%]) — both **non-overlapping with Scribe v3**.
 - **Proper Names Tier 1 (tied):** Scribe v3 (5.2% [3.0–7.6%]), GigaAM v2 (5.7% [3.2–8.5%]), and Scribe v2 (6.3% [3.9–9.0%]) are statistically indistinguishable on Georgian proper names, and all three cleanly beat every other open model (16.9%–51.8%).
 
 **Which models hide bad critical-token accuracy behind a good WER?**
-- **GigaAM Multilingual v2** is the sharpest case: 8.46% WER (lowest ordinary-word error in the entire benchmark at 5.25%), yet **33.2%** strict critical-token error (23.1% semantic) — a **3.9× multiplier** over its overall WER.
-- **TinyASR-ka** (13.69% WER → 40.9% strict critical, 34.7% semantic) and **lukab FastConformer-ka** (14.81% WER → 41.9% strict critical, 28.4% semantic) both look acceptable on headline WER while missing ~30–42% of numbers, names, and English terms.
+- **GigaAM Multilingual v2** is the sharpest case: 8.46% WER (lowest ordinary-word error in the entire benchmark at 5.25%), yet **33.2%** strict critical-token error (22.5% semantic) — a **3.9× multiplier** over its overall WER.
+- **TinyASR-ka** (13.69% WER → 40.9% strict critical, 34.7% semantic) and **lukab FastConformer-ka** (14.81% WER → 41.9% strict critical, 26.3% semantic) both look acceptable on headline WER while missing ~30–42% of numbers, names, and English terms.
 
 ---
 
