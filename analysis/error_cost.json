@@ -1,0 +1,1858 @@
+{
+  "meta": {
+    "title": "What an Error Actually Costs: Critical-Token & Error-Propagation Analysis for Georgian STT",
+    "date": "2026-12-29",
+    "dataset": "FLEURS ka_ge test (979 clips, 350 sentence clusters, 17,085 normalized reference tokens)",
+    "cv_spontaneous_included": false,
+    "cv_spontaneous_note": "Common Voice Spontaneous Georgian results were not yet present when this analysis ran; FLEURS ka_ge only.",
+    "ci_method": "350-cluster sentence bootstrap (1,000 resamples, seed=42), identical to score.py",
+    "disclosure": "Brano uses ElevenLabs Scribe in its transcription pipeline. This is an open, reproducible benchmark; all caches, scripts, and annotations are stored in the repository."
+  },
+  "annotation": {
+    "counts_979_clips": {
+      "other": 15802,
+      "proper_name": 575,
+      "number": 579,
+      "latin_term": 129
+    },
+    "unique_types": {
+      "other": 3382,
+      "proper_name": 163,
+      "number": 121,
+      "latin_term": 46
+    },
+    "critical_total_tokens": 1283,
+    "critical_share_pct": 7.51,
+    "spot_check_40": {
+      "total_checked": 40,
+      "overall_correct": 38,
+      "overall_precision_pct": 95,
+      "critical_checked": 33,
+      "critical_correct": 31,
+      "critical_precision_pct": 93.9,
+      "by_class": {
+        "number": {
+          "checked": 12,
+          "correct": 12,
+          "precision_pct": 100
+        },
+        "latin_term": {
+          "checked": 6,
+          "correct": 6,
+          "precision_pct": 100
+        },
+        "proper_name": {
+          "checked": 15,
+          "correct": 13,
+          "precision_pct": 86.7,
+          "errors": [
+            "მზის (matched Lake Mzi homograph; actually 'solar' in მზის სისტემა)",
+            "სამოქალაქოს (matched Samokalako region homograph; actually 'civil')"
+          ]
+        },
+        "other": {
+          "checked": 7,
+          "correct": 7,
+          "precision_pct": 100,
+          "recall_notes": [
+            "კონფედერაციის (part of multi-word historical title 'Articles of Confederation')"
+          ]
+        }
+      }
+    }
+  },
+  "tie_tiers": {
+    "wer": [
+      [
+        "elevenlabs_scribe_v3",
+        "gigaam_multilingual_v2"
+      ],
+      [
+        "elevenlabs_scribe_v2"
+      ],
+      [
+        "tinyasr_ka",
+        "lukab_fastconformer_ka",
+        "nvidia_fastconformer_ka"
+      ],
+      [
+        "lukab_omniasr_ctc_1b"
+      ],
+      [
+        "mms_1b_all"
+      ],
+      [
+        "omniasr_ctc_300m"
+      ],
+      [
+        "xlsr_georgian_m3hrdadfi"
+      ]
+    ],
+    "strict_critical": [
+      [
+        "elevenlabs_scribe_v3",
+        "elevenlabs_scribe_v2"
+      ],
+      [
+        "gigaam_multilingual_v2",
+        "tinyasr_ka",
+        "lukab_fastconformer_ka",
+        "nvidia_fastconformer_ka"
+      ],
+      [
+        "mms_1b_all",
+        "lukab_omniasr_ctc_1b"
+      ],
+      [
+        "omniasr_ctc_300m"
+      ],
+      [
+        "xlsr_georgian_m3hrdadfi"
+      ]
+    ],
+    "semantic_critical": [
+      [
+        "elevenlabs_scribe_v3",
+        "elevenlabs_scribe_v2"
+      ],
+      [
+        "gigaam_multilingual_v2",
+        "lukab_fastconformer_ka",
+        "lukab_omniasr_ctc_1b"
+      ],
+      [
+        "nvidia_fastconformer_ka",
+        "tinyasr_ka",
+        "mms_1b_all"
+      ],
+      [
+        "omniasr_ctc_300m"
+      ],
+      [
+        "xlsr_georgian_m3hrdadfi"
+      ]
+    ]
+  },
+  "models": {
+    "elevenlabs_scribe_v3": {
+      "model": "elevenlabs_scribe_v3",
+      "display_name": "ElevenLabs Scribe v3",
+      "wer": {
+        "rate": 0.072052,
+        "ci_low": 0.065478,
+        "ci_high": 0.078815
+      },
+      "strict": {
+        "number": {
+          "rate": 0.196891,
+          "ci_low": 0.142274,
+          "ci_high": 0.253836,
+          "errors": 114,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.052174,
+          "ci_low": 0.029527,
+          "ci_high": 0.07576,
+          "errors": 30,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.418605,
+          "ci_low": 0.25,
+          "ci_high": 0.593972,
+          "errors": 54,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.059613,
+          "ci_low": 0.054428,
+          "ci_high": 0.065558,
+          "errors": 942,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.154326,
+          "ci_low": 0.120764,
+          "ci_high": 0.189258,
+          "errors": 198,
+          "total": 1283
+        }
+      },
+      "semantic": {
+        "number": {
+          "rate": 0.15544,
+          "ci_low": 0.106598,
+          "ci_high": 0.211354,
+          "errors": 90,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.052174,
+          "ci_low": 0.029527,
+          "ci_high": 0.07576,
+          "errors": 30,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.418605,
+          "ci_low": 0.25,
+          "ci_high": 0.593972,
+          "errors": 54,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.059613,
+          "ci_low": 0.054428,
+          "ci_high": 0.065558,
+          "errors": 942,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.13562,
+          "ci_low": 0.103841,
+          "ci_high": 0.170383,
+          "errors": 174,
+          "total": 1283
+        }
+      }
+    },
+    "elevenlabs_scribe_v2": {
+      "model": "elevenlabs_scribe_v2",
+      "display_name": "ElevenLabs Scribe v2",
+      "wer": {
+        "rate": 0.08885,
+        "ci_low": 0.08176,
+        "ci_high": 0.096227
+      },
+      "strict": {
+        "number": {
+          "rate": 0.322971,
+          "ci_low": 0.255785,
+          "ci_high": 0.393375,
+          "errors": 187,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.062609,
+          "ci_low": 0.038578,
+          "ci_high": 0.090282,
+          "errors": 36,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.395349,
+          "ci_low": 0.219673,
+          "ci_high": 0.576309,
+          "errors": 51,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.069675,
+          "ci_low": 0.064162,
+          "ci_high": 0.075741,
+          "errors": 1101,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.213562,
+          "ci_low": 0.177476,
+          "ci_high": 0.253255,
+          "errors": 274,
+          "total": 1283
+        }
+      },
+      "semantic": {
+        "number": {
+          "rate": 0.189983,
+          "ci_low": 0.134535,
+          "ci_high": 0.246237,
+          "errors": 110,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.062609,
+          "ci_low": 0.038578,
+          "ci_high": 0.090282,
+          "errors": 36,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.395349,
+          "ci_low": 0.219673,
+          "ci_high": 0.576309,
+          "errors": 51,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.069675,
+          "ci_low": 0.064162,
+          "ci_high": 0.075741,
+          "errors": 1101,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.153546,
+          "ci_low": 0.120108,
+          "ci_high": 0.188696,
+          "errors": 197,
+          "total": 1283
+        }
+      }
+    },
+    "gigaam_multilingual_v2": {
+      "model": "gigaam_multilingual_v2",
+      "display_name": "GigaAM Multilingual v2",
+      "wer": {
+        "rate": 0.084577,
+        "ci_low": 0.074964,
+        "ci_high": 0.094385
+      },
+      "strict": {
+        "number": {
+          "rate": 0.511226,
+          "ci_low": 0.42113,
+          "ci_high": 0.589342,
+          "errors": 296,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.057391,
+          "ci_low": 0.032431,
+          "ci_high": 0.085462,
+          "errors": 33,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.751938,
+          "ci_low": 0.611734,
+          "ci_high": 0.886819,
+          "errors": 97,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.052462,
+          "ci_low": 0.047721,
+          "ci_high": 0.057603,
+          "errors": 829,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.332034,
+          "ci_low": 0.284184,
+          "ci_high": 0.378764,
+          "errors": 426,
+          "total": 1283
+        }
+      },
+      "semantic": {
+        "number": {
+          "rate": 0.288428,
+          "ci_low": 0.219177,
+          "ci_high": 0.358114,
+          "errors": 167,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.057391,
+          "ci_low": 0.032431,
+          "ci_high": 0.085462,
+          "errors": 33,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.751938,
+          "ci_low": 0.611734,
+          "ci_high": 0.886819,
+          "errors": 97,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.052462,
+          "ci_low": 0.047721,
+          "ci_high": 0.057603,
+          "errors": 829,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.231489,
+          "ci_low": 0.189597,
+          "ci_high": 0.273519,
+          "errors": 297,
+          "total": 1283
+        }
+      }
+    },
+    "tinyasr_ka": {
+      "model": "tinyasr_ka",
+      "display_name": "TinyASR-ka",
+      "wer": {
+        "rate": 0.136904,
+        "ci_low": 0.126501,
+        "ci_high": 0.147111
+      },
+      "strict": {
+        "number": {
+          "rate": 0.531952,
+          "ci_low": 0.465649,
+          "ci_high": 0.600675,
+          "errors": 308,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.186087,
+          "ci_low": 0.144689,
+          "ci_high": 0.235515,
+          "errors": 107,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.852713,
+          "ci_low": 0.71774,
+          "ci_high": 0.969403,
+          "errors": 110,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.106442,
+          "ci_low": 0.098784,
+          "ci_high": 0.114233,
+          "errors": 1682,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.409197,
+          "ci_low": 0.364094,
+          "ci_high": 0.4554,
+          "errors": 525,
+          "total": 1283
+        }
+      },
+      "semantic": {
+        "number": {
+          "rate": 0.393782,
+          "ci_low": 0.326142,
+          "ci_high": 0.462671,
+          "errors": 228,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.186087,
+          "ci_low": 0.144689,
+          "ci_high": 0.235515,
+          "errors": 107,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.852713,
+          "ci_low": 0.71774,
+          "ci_high": 0.969403,
+          "errors": 110,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.106442,
+          "ci_low": 0.098784,
+          "ci_high": 0.114233,
+          "errors": 1682,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.346843,
+          "ci_low": 0.302068,
+          "ci_high": 0.391309,
+          "errors": 445,
+          "total": 1283
+        }
+      }
+    },
+    "lukab_fastconformer_ka": {
+      "model": "lukab_fastconformer_ka",
+      "display_name": "lukab FastConformer-ka",
+      "wer": {
+        "rate": 0.148142,
+        "ci_low": 0.136158,
+        "ci_high": 0.160163
+      },
+      "strict": {
+        "number": {
+          "rate": 0.53886,
+          "ci_low": 0.455161,
+          "ci_high": 0.61559,
+          "errors": 312,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.168696,
+          "ci_low": 0.127012,
+          "ci_high": 0.216928,
+          "errors": 97,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 1,
+          "ci_low": 1,
+          "ci_high": 1,
+          "errors": 129,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.10448,
+          "ci_low": 0.097089,
+          "ci_high": 0.112205,
+          "errors": 1651,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.41933,
+          "ci_low": 0.368303,
+          "ci_high": 0.469191,
+          "errors": 538,
+          "total": 1283
+        }
+      },
+      "semantic": {
+        "number": {
+          "rate": 0.238342,
+          "ci_low": 0.175826,
+          "ci_high": 0.302376,
+          "errors": 138,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.168696,
+          "ci_low": 0.127012,
+          "ci_high": 0.216928,
+          "errors": 97,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 1,
+          "ci_low": 1,
+          "ci_high": 1,
+          "errors": 129,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.10448,
+          "ci_low": 0.097089,
+          "ci_high": 0.112205,
+          "errors": 1651,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.28371,
+          "ci_low": 0.23726,
+          "ci_high": 0.330388,
+          "errors": 364,
+          "total": 1283
+        }
+      }
+    },
+    "nvidia_fastconformer_ka": {
+      "model": "nvidia_fastconformer_ka",
+      "display_name": "NVIDIA FastConformer-ka",
+      "wer": {
+        "rate": 0.155282,
+        "ci_low": 0.142973,
+        "ci_high": 0.167183
+      },
+      "strict": {
+        "number": {
+          "rate": 0.53886,
+          "ci_low": 0.454331,
+          "ci_high": 0.613528,
+          "errors": 312,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.17913,
+          "ci_low": 0.138426,
+          "ci_high": 0.228905,
+          "errors": 103,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 1,
+          "ci_low": 1,
+          "ci_high": 1,
+          "errors": 129,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.116061,
+          "ci_low": 0.108153,
+          "ci_high": 0.124307,
+          "errors": 1834,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.424006,
+          "ci_low": 0.37317,
+          "ci_high": 0.470749,
+          "errors": 544,
+          "total": 1283
+        }
+      },
+      "semantic": {
+        "number": {
+          "rate": 0.331606,
+          "ci_low": 0.261884,
+          "ci_high": 0.402034,
+          "errors": 192,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.17913,
+          "ci_low": 0.138426,
+          "ci_high": 0.228905,
+          "errors": 103,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 1,
+          "ci_low": 1,
+          "ci_high": 1,
+          "errors": 129,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.116061,
+          "ci_low": 0.108153,
+          "ci_high": 0.124307,
+          "errors": 1834,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.330475,
+          "ci_low": 0.283757,
+          "ci_high": 0.380339,
+          "errors": 424,
+          "total": 1283
+        }
+      }
+    },
+    "lukab_omniasr_ctc_1b": {
+      "model": "lukab_omniasr_ctc_1b",
+      "display_name": "lukab OmniASR CTC 1B",
+      "wer": {
+        "rate": 0.185777,
+        "ci_low": 0.174684,
+        "ci_high": 0.197096
+      },
+      "strict": {
+        "number": {
+          "rate": 0.559585,
+          "ci_low": 0.475108,
+          "ci_high": 0.638922,
+          "errors": 324,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.18087,
+          "ci_low": 0.137117,
+          "ci_high": 0.224918,
+          "errors": 104,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.922481,
+          "ci_low": 0.860651,
+          "ci_high": 0.978958,
+          "errors": 119,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.150171,
+          "ci_low": 0.141542,
+          "ci_high": 0.158367,
+          "errors": 2373,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.426345,
+          "ci_low": 0.379662,
+          "ci_high": 0.47114,
+          "errors": 547,
+          "total": 1283
+        }
+      },
+      "semantic": {
+        "number": {
+          "rate": 0.305699,
+          "ci_low": 0.238683,
+          "ci_high": 0.377851,
+          "errors": 177,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.18087,
+          "ci_low": 0.137117,
+          "ci_high": 0.224918,
+          "errors": 104,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.922481,
+          "ci_low": 0.860651,
+          "ci_high": 0.978958,
+          "errors": 119,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.150171,
+          "ci_low": 0.141542,
+          "ci_high": 0.158367,
+          "errors": 2373,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.311769,
+          "ci_low": 0.270224,
+          "ci_high": 0.357056,
+          "errors": 400,
+          "total": 1283
+        }
+      }
+    },
+    "mms_1b_all": {
+      "model": "mms_1b_all",
+      "display_name": "Meta MMS-1B-all",
+      "wer": {
+        "rate": 0.25297,
+        "ci_low": 0.240826,
+        "ci_high": 0.26532
+      },
+      "strict": {
+        "number": {
+          "rate": 0.487047,
+          "ci_low": 0.42314,
+          "ci_high": 0.552945,
+          "errors": 282,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.245217,
+          "ci_low": 0.205429,
+          "ci_high": 0.290393,
+          "errors": 141,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.922481,
+          "ci_low": 0.851554,
+          "ci_high": 0.985823,
+          "errors": 119,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.225098,
+          "ci_low": 0.214349,
+          "ci_high": 0.235233,
+          "errors": 3557,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.422447,
+          "ci_low": 0.379565,
+          "ci_high": 0.473941,
+          "errors": 542,
+          "total": 1283
+        }
+      },
+      "semantic": {
+        "number": {
+          "rate": 0.452504,
+          "ci_low": 0.389583,
+          "ci_high": 0.520365,
+          "errors": 262,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.245217,
+          "ci_low": 0.205429,
+          "ci_high": 0.290393,
+          "errors": 141,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.922481,
+          "ci_low": 0.851554,
+          "ci_high": 0.985823,
+          "errors": 119,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.225098,
+          "ci_low": 0.214349,
+          "ci_high": 0.235233,
+          "errors": 3557,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.406859,
+          "ci_low": 0.363243,
+          "ci_high": 0.455826,
+          "errors": 522,
+          "total": 1283
+        }
+      }
+    },
+    "omniasr_ctc_300m": {
+      "model": "omniasr_ctc_300m",
+      "display_name": "OmniASR CTC 300M",
+      "wer": {
+        "rate": 0.346971,
+        "ci_low": 0.335043,
+        "ci_high": 0.358742
+      },
+      "strict": {
+        "number": {
+          "rate": 0.670121,
+          "ci_low": 0.605749,
+          "ci_high": 0.738975,
+          "errors": 388,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.361739,
+          "ci_low": 0.316109,
+          "ci_high": 0.418489,
+          "errors": 208,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.953488,
+          "ci_low": 0.903996,
+          "ci_high": 1,
+          "errors": 123,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.312302,
+          "ci_low": 0.300744,
+          "ci_high": 0.322919,
+          "errors": 4935,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.560405,
+          "ci_low": 0.516757,
+          "ci_high": 0.605687,
+          "errors": 719,
+          "total": 1283
+        }
+      },
+      "semantic": {
+        "number": {
+          "rate": 0.626943,
+          "ci_low": 0.564623,
+          "ci_high": 0.690743,
+          "errors": 363,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.361739,
+          "ci_low": 0.316109,
+          "ci_high": 0.418489,
+          "errors": 208,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 0.953488,
+          "ci_low": 0.903996,
+          "ci_high": 1,
+          "errors": 123,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.312302,
+          "ci_low": 0.300744,
+          "ci_high": 0.322919,
+          "errors": 4935,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.54092,
+          "ci_low": 0.499641,
+          "ci_high": 0.585302,
+          "errors": 694,
+          "total": 1283
+        }
+      }
+    },
+    "xlsr_georgian_m3hrdadfi": {
+      "model": "xlsr_georgian_m3hrdadfi",
+      "display_name": "XLSR-53 Georgian",
+      "wer": {
+        "rate": 0.519754,
+        "ci_low": 0.506469,
+        "ci_high": 0.534429
+      },
+      "strict": {
+        "number": {
+          "rate": 0.811744,
+          "ci_low": 0.761291,
+          "ci_high": 0.860297,
+          "errors": 470,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.518261,
+          "ci_low": 0.467,
+          "ci_high": 0.56931,
+          "errors": 298,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 1,
+          "ci_low": 1,
+          "ci_high": 1,
+          "errors": 129,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.482471,
+          "ci_low": 0.469646,
+          "ci_high": 0.495694,
+          "errors": 7624,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.699143,
+          "ci_low": 0.664267,
+          "ci_high": 0.735838,
+          "errors": 897,
+          "total": 1283
+        }
+      },
+      "semantic": {
+        "number": {
+          "rate": 0.683938,
+          "ci_low": 0.627979,
+          "ci_high": 0.744056,
+          "errors": 396,
+          "total": 579
+        },
+        "proper_name": {
+          "rate": 0.518261,
+          "ci_low": 0.467,
+          "ci_high": 0.56931,
+          "errors": 298,
+          "total": 575
+        },
+        "latin_term": {
+          "rate": 1,
+          "ci_low": 1,
+          "ci_high": 1,
+          "errors": 129,
+          "total": 129
+        },
+        "other": {
+          "rate": 0.482471,
+          "ci_low": 0.469646,
+          "ci_high": 0.495694,
+          "errors": 7624,
+          "total": 15802
+        },
+        "critical": {
+          "rate": 0.641465,
+          "ci_low": 0.603537,
+          "ci_high": 0.680326,
+          "errors": 823,
+          "total": 1283
+        }
+      }
+    }
+  },
+  "error_propagation": {
+    "label": "exploratory, n=20, summarizer is a general-purpose LLM, not Brano's production model",
+    "fixed_prompt_verbatim": "შეაჯამე ქვემოთ მოცემული ჩანაწერი ერთ ლაკონიურ ქართულ წინადადებაში ბრანოს შეხვედრის ჩანაწერის სტილში. ზუსტად შეინარჩუნე ყველა რიცხვი, თარიღი, სახელი, ადგილი და ინგლისური/ტექნიკური ტერმინი ისე, როგორც ტექსტში წერია; არ გამოიგონო და არ შეასწორო ფაქტები გარე ცოდნით.",
+    "summary_spoken_facts": {
+      "n_sentences": 20,
+      "total_facts": 73,
+      "wrong_or_missing": {
+        "scribe_v3": 2,
+        "gigaam_v2": 12,
+        "tinyasr_ka": 25
+      },
+      "error_rate_pct": {
+        "scribe_v3": 2.7,
+        "gigaam_v2": 16.4,
+        "tinyasr_ka": 34.2
+      },
+      "notes_with_any_error": {
+        "scribe_v3": 2,
+        "gigaam_v2": 8,
+        "tinyasr_ka": 13
+      },
+      "by_type": {
+        "number": {
+          "total": 30,
+          "scribe_v3": 1,
+          "gigaam_v2": 6,
+          "tinyasr_ka": 12
+        },
+        "name": {
+          "total": 38,
+          "scribe_v3": 1,
+          "gigaam_v2": 2,
+          "tinyasr_ka": 8
+        },
+        "latin": {
+          "total": 5,
+          "scribe_v3": 0,
+          "gigaam_v2": 4,
+          "tinyasr_ka": 5
+        }
+      }
+    },
+    "summary_all_reference_facts_incl_unspoken_parentheticals": {
+      "n_sentences": 20,
+      "total_facts": 78,
+      "wrong_or_missing": {
+        "scribe_v3": 7,
+        "gigaam_v2": 17,
+        "tinyasr_ka": 30
+      },
+      "notes_with_any_error": {
+        "scribe_v3": 6,
+        "gigaam_v2": 11,
+        "tinyasr_ka": 15
+      },
+      "by_type": {
+        "number": {
+          "total": 31,
+          "scribe_v3": 2,
+          "gigaam_v2": 7,
+          "tinyasr_ka": 13
+        },
+        "name": {
+          "total": 38,
+          "scribe_v3": 1,
+          "gigaam_v2": 2,
+          "tinyasr_ka": 8
+        },
+        "latin": {
+          "total": 9,
+          "scribe_v3": 4,
+          "gigaam_v2": 8,
+          "tinyasr_ka": 9
+        }
+      }
+    },
+    "items": [
+      {
+        "idx": 1,
+        "fleurs_id": "1937",
+        "clip_id": "1937_9429206554614431092",
+        "notes": {
+          "reference": "საბჭოთა კავშირის წითელი არმიის 800 000-ზე მეტი ჯარისკაცი შევიდა პოლონეთში და გახსნა ბელორუსიისა და უკრაინის ფრონტები, რითაც დაარღვია რიგის ხელშეკრულება და საბჭოთა-პოლონეთის პაქტი.",
+          "elevenlabs_scribe_v3": "საბჭოთა კავშირის წითელი არმიის 800 000-ზე მეტი ჯარისკაცი შევიდა პოლონეთში და გახსნა ბელორუსიისა და უკრაინის ფრონტები, რითაც დაარღვია რიგის ხელშეკრულება და საბჭოთა-პოლონეთის პაქტი.",
+          "gigaam_multilingual_v2": "საბჭოთა კავშირის წითელი არმიის 800 000-ზე მეტი (რვაასი ათასზე მეტი) ჯარისკაცი შევიდა პოლონეთში და გახსნა ბელორუსისა და უკრაინის ფრონტები, რითაც დაარღვია რიგის ხელშეკრულება და საბჭოთა-პოლონეთის პაქტი.",
+          "tinyasr_ka": "საბჭოთა კავშირის წითელი არმიის 8 000-ზე მეტი ჯარისკაცი შევიდა პოლონეთში და გახსნა ბელორუსისა და უკრაინის ფრონტები, რითაც დაარღვია რიგის ხელშეკრულება და საბჭოთა-პოლონეთის პაქტი."
+        },
+        "facts": [
+          {
+            "fact": "800,000+",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "პოლონეთი (Poland)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "ბელორუსია (Belarus)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "უკრაინა (Ukraine)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "რიგა (Riga)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          }
+        ]
+      },
+      {
+        "idx": 2,
+        "fleurs_id": "1735",
+        "clip_id": "1735_12840896597810203542",
+        "notes": {
+          "reference": "შვედეთის უფსალასა და აშშ-ის პრინსტონის უნივერსიტეტების მკვლევარებმა დაადგინეს, რომ ახალი სახეობა 2 თაობაში განვითარდა Geospiza fortes-ისა და Geospiza conirostris-ის შეჯვარებით.",
+          "elevenlabs_scribe_v3": "შვედეთის უფსალასა და აშშ-ის პრინსტონის უნივერსიტეტების მკვლევარებმა დაადგინეს, რომ ახალი სახეობა 2 თაობაში განვითარდა Geospiza fortis-ისა და Geospiza conirostris-ის შეჯვარებით.",
+          "gigaam_multilingual_v2": "შვედეთის უფსალასა და აშშ-ის პრინსტონის უნივერსიტეტების მკვლევარებმა დაადგინეს, რომ ახალი სახეობა 2 თაობაში განვითარდა ჯეოსპისა ფორტესისა და ჯეოსპისა კონიროსტირის შეჯვარებით.",
+          "tinyasr_ka": "შვედეთის სუბსალასა და აშშ-ის პრინსტონის უნივერსიტეტების მკვლევარებმა დაადგინეს, რომ ახალი სახეობა 2 თაობაში განვითარდა ჯეოსპისა ფორტესისა და ჯეოსპისა კონიროსტიჟის შეჯვარებით."
+        },
+        "facts": [
+          {
+            "fact": "უფსალა (Uppsala)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "პრინსტონი (Princeton)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "2 თაობა (2 generations)",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "Geospiza fortes",
+            "type": "latin",
+            "scribe_v3": "ok",
+            "gigaam_v2": "wrong",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "Geospiza conirostris",
+            "type": "latin",
+            "scribe_v3": "ok",
+            "gigaam_v2": "wrong",
+            "tinyasr_ka": "wrong"
+          }
+        ]
+      },
+      {
+        "idx": 3,
+        "fleurs_id": "1948",
+        "clip_id": "1948_1638654580079789710",
+        "notes": {
+          "reference": "ძველი ჩინეთის სამი სამეფოს ეპოქაში ათასობით ადამიანი შეეწირა სიანის დიდი სასახლის ტახტის დაკავებას.",
+          "elevenlabs_scribe_v3": "ძველი ჩინეთის სამი სამეფოს ეპოქაში ათასობით ადამიანი შეეწირა სიანის დიდი სასახლის ტახტის დაკავებას.",
+          "gigaam_multilingual_v2": "ძველი ჩინეთის სამი სამეფოს ეპოქაში ათასობით ადამიანი შეეწირა სიანის დიდი სასახლის ტახტის დაკავებას.",
+          "tinyasr_ka": "ძველი ჩინეთის 3 სამეფოს ეპოქაში ათასობით ადამიანი შეეწირა სიანის დიდი სასახლის ტახტის დაკავებას."
+        },
+        "facts": [
+          {
+            "fact": "ჩინეთი (China)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "3 (სამი სამეფო)",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "სიანი (Xi'an)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          }
+        ]
+      },
+      {
+        "idx": 4,
+        "fleurs_id": "1732",
+        "clip_id": "1732_1665597468098265410",
+        "notes": {
+          "reference": "ევროპის ისტორიაში მე-11, მე-12 და მე-13 საუკუნეების პერიოდს (ჩვ.წ. 1000-1300 წლები) მაღალი შუა საუკუნეები ეწოდება.",
+          "elevenlabs_scribe_v3": "ევროპის ისტორიაში მე-11, მე-12 და მე-13 საუკუნეების პერიოდს (ჩვ.წ. 1000-1300 წლები) მაღალი შუა საუკუნეები ეწოდება.",
+          "gigaam_multilingual_v2": "ევროპის ისტორიაში მე-11, მე-12 და მე-13 საუკუნეების პერიოდს (ჩვენი წლის 300 წლები) მაღალი შუა საუკუნეები ეწოდება.",
+          "tinyasr_ka": "ევროპის ისტორიაში მე-17 საუკუნეების პერიოდს (ჩვ.წ. 1300 წლები) მაღალი შუა საუკუნეები ეწოდება."
+        },
+        "facts": [
+          {
+            "fact": "ევროპა (Europe)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "მე-11, მე-12, მე-13 საუკუნეები",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "1000-1300 წლები",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "wrong",
+            "tinyasr_ka": "wrong"
+          }
+        ]
+      },
+      {
+        "idx": 5,
+        "fleurs_id": "1667",
+        "clip_id": "1667_11367231874401007549",
+        "notes": {
+          "reference": "ყოფილი თანატოლების მართვისას მენეჯერებში 2 ტიპის ქცევა გვხვდება, რომელთაგან ერთ-ერთია „ერთ-ერთ ბიჭად/გოგოდ“ დარჩენა.",
+          "elevenlabs_scribe_v3": "ყოფილი თანატოლების მართვისას მენეჯერებში 2 ტიპის ქცევა გვხვდება, რომელთაგან ერთ-ერთია „ერთ-ერთ ბიჭად/გოგოდ“ დარჩენა.",
+          "gigaam_multilingual_v2": "ყოფილი თანატოლების მართვისას მენეჯერებში 2 ტიპის ქცევა გვხვდება, რომელთაგან ერთ-ერთია „ერთ-ერთ ბიჭად/გოგოდ“ დარჩენა.",
+          "tinyasr_ka": "ყოფილი თანატოლების მართვისას მენეჯერებში 2 ტიპის ქცევა გვხვდება, რომელთაგან ერთ-ერთია „ერთ-ერთ ბიჭად/გოგოდ“ დარჩენა."
+        },
+        "facts": [
+          {
+            "fact": "2 ტიპის ქცევა",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          }
+        ]
+      },
+      {
+        "idx": 6,
+        "fleurs_id": "1684",
+        "clip_id": "1684_11859789738328749576",
+        "notes": {
+          "reference": "სამოას დედაქალაქი აპია კუნძულ უპოლუზე მდებარეობს და მისი მოსახლეობა 40 000-ზე ნაკლებია.",
+          "elevenlabs_scribe_v3": "სამოას დედაქალაქი აპია კუნძულ უპოლუზე მდებარეობს და მისი მოსახლეობა 40 000-ზე ნაკლებია.",
+          "gigaam_multilingual_v2": "სამოას დედაქალაქი აპია კუნძულ უპოლუზე მდებარეობს და მისი მოსახლეობა 40 000-ზე ნაკლებია.",
+          "tinyasr_ka": "აპიარის დედაქალაქი კუნძულ უპოლუზე მდებარეობს და მისი მოსახლეობა 4 000-ზე ნაკლებია."
+        },
+        "facts": [
+          {
+            "fact": "აპია (Apia)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "სამოა (Samoa)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "missing"
+          },
+          {
+            "fact": "უპოლუ (Upolu)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "40,000",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "wrong"
+          }
+        ]
+      },
+      {
+        "idx": 7,
+        "fleurs_id": "1701",
+        "clip_id": "1701_5833339822974473284",
+        "notes": {
+          "reference": "თხების მოშინაურება პირველად დაახლოებით 10 000 წლის წინ ირანში, ზაგროსის მთებში მოხდა.",
+          "elevenlabs_scribe_v3": "თხების მოშინაურება პირველად დაახლოებით 10 000 წლის წინ ირანში, ზაგროსის მთებში მოხდა.",
+          "gigaam_multilingual_v2": "თხების მოშინაურება პირველად დაახლოებით 10 000 წლის წინ ირანში, ზაგროსის მთებში მოხდა.",
+          "tinyasr_ka": "თხების მოშინაურება პირველად დაახლოებით 10 000 წლის წინ ირანში, საგროსის მთებში მოხდა."
+        },
+        "facts": [
+          {
+            "fact": "10,000",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "ირანი (Iran)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "ზაგროსი (Zagros)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "wrong"
+          }
+        ]
+      },
+      {
+        "idx": 8,
+        "fleurs_id": "1705",
+        "clip_id": "1705_7824689417972532917",
+        "notes": {
+          "reference": "მოკავშირეები სამხრეთ საფრანგეთში 1940 წლის 15 აგვისტოს შეიჭრნენ „ოპერაცია დრაგუნის“ ფარგლებში.",
+          "elevenlabs_scribe_v3": "მოკავშირეები სამხრეთ საფრანგეთში 1944 წლის 15 აგვისტოს შეიჭრნენ „ოპერაცია დრაგუნის“ ფარგლებში.",
+          "gigaam_multilingual_v2": "მოკავშირეები სამხრეთ საფრანგეთში 1940 წლის 15 აგვისტოს შეიჭრნენ „ოპერაცია დრაგუნის“ ფარგლებში.",
+          "tinyasr_ka": "მოკავშირეები სამხრეთ საფრანგეთში 1940 წლის 15 აგვისტოს შეიჭრნენ „ოპერაცია დრაგუნის“ ფარგლებში."
+        },
+        "facts": [
+          {
+            "fact": "საფრანგეთი (France)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "1940",
+            "type": "number",
+            "scribe_v3": "wrong",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "15 აგვისტო",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "ოპერაცია დრაგუნი",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          }
+        ]
+      },
+      {
+        "idx": 9,
+        "fleurs_id": "1759",
+        "clip_id": "1759_11402190224735048112",
+        "notes": {
+          "reference": "29 წლის დოქტორი მალარ ბალასუბრამანიანი მძიმე მედიკამენტოზურ მდგომარეობაში იპოვეს ოჰაიოში, ბლუ ეშში, ცინცინატის ჩრდილოეთით 15 კმ-ში.",
+          "elevenlabs_scribe_v3": "29 წლის დოქტორი მალარ ბალასუბრამანიანი მძიმე მედიკამენტოზურ მდგომარეობაში იპოვეს ოჰაიოში, ბლუ ეიჯში, ცინცინატის ჩრდილოეთით 15 კმ-ში.",
+          "gigaam_multilingual_v2": "29 წლის დოქტორი მალარ ბალასუბრამანიანი მძიმე მედიკამენტოზურ მდგომარეობაში იპოვეს ოჰაიოში, ბლუ ეშში, ცინციტატის ჩრდილოეთით 15 კმ-ში.",
+          "tinyasr_ka": "29 წლის დოქტორი მალარ ბალასუბრამანიანი მძიმე მედიკამენტოზურ მდგომარეობაში იპოვეს ოჰაიოში, ბლუეშში, ცინციტატის ჩრდილოეთით 15 კმ-ში."
+        },
+        "facts": [
+          {
+            "fact": "მალარ ბალასუბრამანიანი",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "29 წელი",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "ბლუ ეში (Blue Ash)",
+            "type": "name",
+            "scribe_v3": "wrong",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "ოჰაიო (Ohio)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "ცინცინატი (Cincinnati)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "wrong",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "15 კმ",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          }
+        ]
+      },
+      {
+        "idx": 10,
+        "fleurs_id": "1877",
+        "clip_id": "1877_17761139729149080237",
+        "notes": {
+          "reference": "არგენტინის სენატორმა და პირველმა ლედიმ კრისტინა ფერნანდეს დე კირხნერმა საპრეზიდენტო კანდიდატობა გამოაცხადა ლა პლატაში, ბუენოს-აირესიდან 50 კმ-ში (31 მილი).",
+          "elevenlabs_scribe_v3": "არგენტინის სენატორმა და პირველმა ლედიმ კრისტინა ფერნანდეს დე კირხნერმა საპრეზიდენტო კანდიდატობა გამოაცხადა ლა პლატაში, ბუენოს-აირესიდან 50 კმ-ში.",
+          "gigaam_multilingual_v2": "არგენტინის სენატორმა და პირველმა ლედიმ კრისტინა ფერნანდეს დე კირხნერმა საპრეზიდენტო კანდიდატობა გამოაცხადა ლა პლატაში, ბუენოს-აირესიდან 50 კმ-ში.",
+          "tinyasr_ka": "არგენტინის სენატორმა და პირველმა ლედიმ კრისტინა ფერნანდეს დე კირხნერმა საპრეზიდენტო კანდიდატობა გამოაცხადა ლაპლატაში, ბუენოს-აირესთან 40 კმ-ში."
+        },
+        "facts": [
+          {
+            "fact": "კრისტინა ფერნანდეს დე კირხნერი",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "არგენტინა (Argentina)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "ბუენოს-აირესი",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "50 კმ",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "31 მილი (parenthetical)",
+            "type": "number",
+            "unspoken_parenthetical": true,
+            "scribe_v3": "missing",
+            "gigaam_v2": "missing",
+            "tinyasr_ka": "missing"
+          },
+          {
+            "fact": "ლა პლატა",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          }
+        ]
+      },
+      {
+        "idx": 11,
+        "fleurs_id": "1883",
+        "clip_id": "1883_10373712119272748169",
+        "notes": {
+          "reference": "ხიდის ქვეშ ვერტიკალური გაბარიტი 15 მეტრია; მშენებლობა 2011 წლის აგვისტოში დასრულდა და მოძრაობისთვის 2017 წლის მარტამდე არ გახსნილა.",
+          "elevenlabs_scribe_v3": "ხიდის ქვეშ ვერტიკალური გაბარიტი 15 მეტრია; მშენებლობა 2011 წლის აგვისტოში დასრულდა და მოძრაობისთვის 2017 წლის მარტამდე არ გახსნილა.",
+          "gigaam_multilingual_v2": "ხიდის ქვეშ ვერტიკალური გაბარიტი 15 მეტრია; მშენებლობა აგვისტოში დასრულდა (წელი არ ჩანს) და მოძრაობისთვის მარტამდე არ გახსნილა (წელი არ ჩანს).",
+          "tinyasr_ka": "ხიდის ქვეშ ვერტიკალური გაბარიტი 15 მეტრია; მშენებლობა 2011 წლის აგვისტოში დასრულდა და მოძრაობისთვის 2017 წლის მარტამდე არ გახსნილა."
+        },
+        "facts": [
+          {
+            "fact": "15 მეტრი",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "2011 აგვისტო",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "missing",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "2017 მარტი",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "missing",
+            "tinyasr_ka": "ok"
+          }
+        ]
+      },
+      {
+        "idx": 12,
+        "fleurs_id": "1996",
+        "clip_id": "1996_6317508448802267806",
+        "notes": {
+          "reference": "სუპერ-G შეჯიბრში ავსტრალიელმა მიტჩელ გურლიმ მე-11 ადგილი დაიკავა, ხოლო ჩეხმა ოლდრიხ იელინეკმა — მე-16.",
+          "elevenlabs_scribe_v3": "სუპერ-G შეჯიბრში ავსტრალიელმა მიჩელ გურლიმ მე-11 ადგილი დაიკავა, ხოლო ჩეხმა ოლდრიხ იელინეკმა — მე-16.",
+          "gigaam_multilingual_v2": "სუპერ ჯ შეჯიბრში ავსტრალიელმა მიჩელ გურლიმ მე-11 ადგილი დაიკავა, ხოლო ჩეხმა ოლრიხ იელინეკმა — მე-16.",
+          "tinyasr_ka": "სუპერჯი შეჯიბრში ავსტრალიელმა მიჩერ გულმა მე-11 ადგილი დაიკავა, ხოლო ჩეხმა ოლდრიხ იერნეკმა — მე-16."
+        },
+        "facts": [
+          {
+            "fact": "სუპერ-G",
+            "type": "latin",
+            "scribe_v3": "ok",
+            "gigaam_v2": "wrong",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "მე-11 ადგილი",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "მიტჩელ გურლი",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "ოლდრიხ იელინეკი",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "wrong",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "მე-16 ადგილი",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          }
+        ]
+      },
+      {
+        "idx": 13,
+        "fleurs_id": "1707",
+        "clip_id": "1707_10955159469581706558",
+        "notes": {
+          "reference": "ეს ადგილი სამხრეთ აფრიკის მთავარი ღირსშესანიშნაობაა და SANParks-ის საუკეთესო ნიმუშად მიიჩნევა.",
+          "elevenlabs_scribe_v3": "ეს ადგილი სამხრეთ აფრიკის მთავარი ღირსშესანიშნაობაა და სამხრეთ აფრიკის ეროვნული პარკების საუკეთესო ნიმუშად მიიჩნევა.",
+          "gigaam_multilingual_v2": "ეს ადგილი სამხრეთ აფრიკის მთავარი ღირსშესანიშნაობაა და სამხრეთ აფრიკის ეროვნული პარკების საუკეთესო ნიმუშად მიიჩნევა.",
+          "tinyasr_ka": "ეს ადგილი სამხრეთ აფრიკის მთავარი ღირსშესანიშნაობაა და სამხრეთ აფრიკის ეროვნული პარკების საუკეთესო ნიმუშად მიიჩნევა."
+        },
+        "facts": [
+          {
+            "fact": "სამხრეთ აფრიკა",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "SANParks (parenthetical)",
+            "type": "latin",
+            "unspoken_parenthetical": true,
+            "scribe_v3": "missing",
+            "gigaam_v2": "missing",
+            "tinyasr_ka": "missing"
+          }
+        ]
+      },
+      {
+        "idx": 14,
+        "fleurs_id": "1712",
+        "clip_id": "1712_773399413913787645",
+        "notes": {
+          "reference": "სუნდარბანები 1966 წლიდან ნაკრძალია და დღეს იქ 400 ბენგალური ვეფხვი და დაახლოებით 30 000 ხალიანი ირემი ბინადრობს.",
+          "elevenlabs_scribe_v3": "სუნდარბანები 1966 წლიდან ნაკრძალია და დღეს იქ 400 ბენგალური ვეფხვი და დაახლოებით 30 000 ხალიანი ირემი ბინადრობს.",
+          "gigaam_multilingual_v2": "სუნდარბანები 1960-იანი (ათას ცხრაას სამოცდავსი) წლიდან ნაკრძალია და დღეს იქ 400 ბენგალური ვეფხვი და დაახლოებით 30 000 ხალიანი ირემი ბინადრობს.",
+          "tinyasr_ka": "სუნდარბანები 1976 წლიდან ნაკრძალია და დღეს იქ ბენგალური ვეფხვი (რაოდენობა არ წერია) და დაახლოებით 3 000 ხალიანი ირემი ბინადრობს."
+        },
+        "facts": [
+          {
+            "fact": "სუნდარბანები (Sundarbans)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "1966",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "wrong",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "400",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "missing"
+          },
+          {
+            "fact": "30,000",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "wrong"
+          }
+        ]
+      },
+      {
+        "idx": 15,
+        "fleurs_id": "1723",
+        "clip_id": "1723_8751853282086399239",
+        "notes": {
+          "reference": "1889 წელს ამ ნავსადგურში მოხდა სამხედრო-საზღვაო დაპირისპირება, როცა გერმანიის, აშშ-ისა და ბრიტანეთის 7 გემმა გასვლაზე უარი თქვა.",
+          "elevenlabs_scribe_v3": "1889 წელს ამ ნავსადგურში მოხდა სამხედრო-საზღვაო დაპირისპირება, როცა გერმანიის, აშშ-ისა და ბრიტანეთის 7 გემმა გასვლაზე უარი თქვა.",
+          "gigaam_multilingual_v2": "ათას ოთხმოცრა წელს (დამახინჯებული თარიღი) ამ ნავსადგურში მოხდა დაპირისპირება, როცა გერმანიის, აშშ-ისა და ბრიტანეთის 7 გემმა გასვლაზე უარი თქვა.",
+          "tinyasr_ka": "წელს (წელი გამორჩენილია) ამ ნავსადგურში მოხდა დაპირისპირება, როცა გერმანიის, აშშ-ისა და ბრიტანეთის 7 გემმა გასვლაზე უარი თქვა."
+        },
+        "facts": [
+          {
+            "fact": "1889",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "wrong",
+            "tinyasr_ka": "missing"
+          },
+          {
+            "fact": "გერმანია",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "აშშ",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "ბრიტანეთი",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "7 გემი",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          }
+        ]
+      },
+      {
+        "idx": 16,
+        "fleurs_id": "1725",
+        "clip_id": "1725_542989238192161175",
+        "notes": {
+          "reference": "დაბალი ფასის გამო გაშვებული ASUS Eee PC 2007 წლის ტაიბეის IT თვის მთავარი სასაუბრო თემა გახდა.",
+          "elevenlabs_scribe_v3": "დაბალი ფასის გამო გაშვებული ASUS Eee PC 2007 წლის ტაიბეის ინფორმაციული ტექნოლოგიების თვის მთავარი სასაუბრო თემა გახდა.",
+          "gigaam_multilingual_v2": "დაბალი ფასის გამო გაშვებული asus iee pc ორთას შვიდი წლის ტაიბეის ინფორმაციული ტექნოლოგიების თვის მთავარი სასაუბრო თემა გახდა.",
+          "tinyasr_ka": "დაბალი ფასის გამო გაშვებული ასუს იფისი 2007 წლის ტაიბეის ინფორმაციული ტექნოლოგიების თვის მთავარი სასაუბრო თემა გახდა."
+        },
+        "facts": [
+          {
+            "fact": "ASUS Eee PC",
+            "type": "latin",
+            "scribe_v3": "ok",
+            "gigaam_v2": "wrong",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "2007",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "wrong",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "ტაიბეი (Taipei)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "IT (parenthetical)",
+            "type": "latin",
+            "unspoken_parenthetical": true,
+            "scribe_v3": "missing",
+            "gigaam_v2": "missing",
+            "tinyasr_ka": "missing"
+          }
+        ]
+      },
+      {
+        "idx": 17,
+        "fleurs_id": "1848",
+        "clip_id": "1848_10593691807569074363",
+        "notes": {
+          "reference": "გუშინ თურქეთში, გაზიანთეფში პოლიციის შტაბ-ბინასთან აფეთქებას 2 პოლიციელი ემსხვერპლა და 20-ზე მეტი ადამიანი დაშავდა.",
+          "elevenlabs_scribe_v3": "გუშინ თურქეთში, გაზიანთეფში პოლიციის შტაბ-ბინასთან აფეთქებას 2 პოლიციელი ემსხვერპლა და 20-ზე მეტი ადამიანი დაშავდა.",
+          "gigaam_multilingual_v2": "გუშინ თურქეთში, გაზიანთეფში პოლიციის შტაბ-ბინასთან აფეთქებას 2 პოლიციელი ემსხვერპლა და 20-ზე მეტი ადამიანი დაშავდა.",
+          "tinyasr_ka": "გუშინ თურქეთში, გაზიანთებში პოლიციის შტაბ-ბინასთან აფეთქებას 2 პოლიციელი ემსხვერპლა და 0-ზე მეტი ადამიანი დაშავდა."
+        },
+        "facts": [
+          {
+            "fact": "თურქეთი (Turkey)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "გაზიანთეფი (Gaziantep)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "2 პოლიციელი",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "20+ დაშავებული",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "wrong"
+          }
+        ]
+      },
+      {
+        "idx": 18,
+        "fleurs_id": "1979",
+        "clip_id": "1979_6173164345101134308",
+        "notes": {
+          "reference": "ფოლკლენდის ოფიციალური ვალუტაა ფოლკლენდის ფუნტი (FKP), რომელიც 1 ბრიტანულ ფუნტს (GBP) უდრის.",
+          "elevenlabs_scribe_v3": "ფოლკლენდის ოფიციალური ვალუტაა ფოლკლენდის ფუნტი, რომელიც 1 ბრიტანულ ფუნტს უდრის.",
+          "gigaam_multilingual_v2": "ფოლკლენდის ოფიციალური ვალუტაა ფოლკლენდის ფუნტი, რომელიც 1 ბრიტანულ ფუნტს უდრის.",
+          "tinyasr_ka": "ფოლკლენდის ოფიციალური ვალუტაა ფოლკლენდის ფუნტი, რომელიც 1 ბრიტანელ ფუნტს უდრის."
+        },
+        "facts": [
+          {
+            "fact": "ფოლკლენდი (Falkland)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "1 (ერთი ფუნტი)",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "FKP (parenthetical)",
+            "type": "latin",
+            "unspoken_parenthetical": true,
+            "scribe_v3": "missing",
+            "gigaam_v2": "missing",
+            "tinyasr_ka": "missing"
+          },
+          {
+            "fact": "GBP (parenthetical)",
+            "type": "latin",
+            "unspoken_parenthetical": true,
+            "scribe_v3": "missing",
+            "gigaam_v2": "missing",
+            "tinyasr_ka": "missing"
+          }
+        ]
+      },
+      {
+        "idx": 19,
+        "fleurs_id": "1993",
+        "clip_id": "1993_12600001800083606247",
+        "notes": {
+          "reference": "ატლანტიკის ოკეანეში სეზონის მე-10 ქარიშხალი — სუბტროპიკული შტორმი „ჯერი“ წარმოიშვა.",
+          "elevenlabs_scribe_v3": "ატლანტიკის ოკეანეში სეზონის მე-10 ქარიშხალი — სუბტროპიკული შტორმი „ჯერი“ წარმოიშვა.",
+          "gigaam_multilingual_v2": "ატლანტიკის ოკეანეში სეზონის მე-10 ქარიშხალი — სუბტროპიკული შტორმი „ჯერი“ წარმოიშვა.",
+          "tinyasr_ka": "ატლანტიკის ოკეანეში სეზონის მე-10 ქარიშხალი — სუბტროპიკული შტორმი „ჯერი“ წარმოიშვა."
+        },
+        "facts": [
+          {
+            "fact": "ატლანტიკის ოკეანე",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "მე-10 (10th)",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "ჯერი (Jerry)",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          }
+        ]
+      },
+      {
+        "idx": 20,
+        "fleurs_id": "1997",
+        "clip_id": "1997_11786522912304569260",
+        "notes": {
+          "reference": "სამხრეთ აფრიკაში XDR-TB-ის წილი დაბალია: 330 000 ადამიანიდან ერთდროულად 6 000 ინფიცირდება.",
+          "elevenlabs_scribe_v3": "სამხრეთ აფრიკაში XDR-TB-ის წილი დაბალია: 330 000 ადამიანიდან ერთდროულად 6 000 ინფიცირდება.",
+          "gigaam_multilingual_v2": "სამხრეთ აფრიკაში xdrtb-ის წილი დაბალია: 330 000 ადამიანიდან ერთდროულად 6 000 ინფიცირდება.",
+          "tinyasr_ka": "სამხრეთ აფრიკაში XD არტბ-ის წილი დაბალია (ინფიცირებულთა რაოდენობა გამოტოვებულია)."
+        },
+        "facts": [
+          {
+            "fact": "XDR-TB",
+            "type": "latin",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "wrong"
+          },
+          {
+            "fact": "სამხრეთ აფრიკა",
+            "type": "name",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "ok"
+          },
+          {
+            "fact": "330,000",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "missing"
+          },
+          {
+            "fact": "6,000",
+            "type": "number",
+            "scribe_v3": "ok",
+            "gigaam_v2": "ok",
+            "tinyasr_ka": "missing"
+          }
+        ]
+      }
+    ]
+  }
+}

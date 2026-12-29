@@ -1,0 +1,18 @@
+{
+  "id": "omniasr_ctc_300m",
+  "display_name": "Meta Omnilingual ASR CTC 300M v2",
+  "family": "omnilingual-asr",
+  "kind": "open",
+  "repo_or_endpoint": "bezzam/omniasr-ctc-300m-v2",
+  "version": "da69ad8324841eeb56612525acbc385d927614f4",
+  "params": "300M",
+  "license": "Apache-2.0",
+  "commercial_ok": true,
+  "notes": "Smallest Meta Omnilingual ASR CTC variant supporting kat (1600+ langs, Apache-2.0).",
+  "docs_url": "https://huggingface.co/bezzam/omniasr-ctc-300m-v2",
+  "required_env_vars": [],
+  "extra": {},
+  "hardware": "Intel(R) Xeon(R) Processor (8 vCPU, CPU-only)",
+  "run_date": "2026-12-29",
+  "status": "completed"
+}

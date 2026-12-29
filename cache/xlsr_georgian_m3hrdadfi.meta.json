@@ -1,0 +1,18 @@
+{
+  "id": "xlsr_georgian_m3hrdadfi",
+  "display_name": "Wav2Vec2-Large-XLSR-53 Georgian (m3hrdadfi)",
+  "family": "wav2vec2-xlsr",
+  "kind": "open",
+  "repo_or_endpoint": "m3hrdadfi/wav2vec2-large-xlsr-georgian",
+  "version": "a36185cbc4f4cdea7625ceab52bdeaa8d754079f",
+  "params": "315M",
+  "license": "Apache-2.0",
+  "commercial_ok": true,
+  "notes": "Fine-tuned on Common Voice ka (zero FLEURS train overlap).",
+  "docs_url": "https://huggingface.co/m3hrdadfi/wav2vec2-large-xlsr-georgian",
+  "required_env_vars": [],
+  "extra": {},
+  "hardware": "Intel(R) Xeon(R) Processor (8 vCPU, CPU-only)",
+  "run_date": "2026-12-29",
+  "status": "completed"
+}

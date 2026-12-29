@@ -1,0 +1,21 @@
+{
+  "id": "google_chirp",
+  "display_name": "Google Cloud Speech-to-Text v2 (Chirp, ka-GE)",
+  "family": "google-cloud-stt",
+  "kind": "commercial_stub",
+  "repo_or_endpoint": "https://speech.googleapis.com/v2",
+  "version": "chirp_2",
+  "params": "API",
+  "license": "Commercial API",
+  "commercial_ok": true,
+  "notes": "Requires GOOGLE_APPLICATION_CREDENTIALS (+ optional GOOGLE_CLOUD_PROJECT). Language ka-GE.",
+  "docs_url": "https://cloud.google.com/speech-to-text/v2/docs/speech-to-text-supported-languages",
+  "required_env_vars": [
+    "GOOGLE_APPLICATION_CREDENTIALS"
+  ],
+  "extra": {},
+  "hardware": "Intel(R) Xeon(R) Processor (8 vCPU, CPU-only)",
+  "run_date": "2026-12-29",
+  "status": "skipped_missing_env",
+  "reason": "Skipped (missing env vars: GOOGLE_APPLICATION_CREDENTIALS)"
+}

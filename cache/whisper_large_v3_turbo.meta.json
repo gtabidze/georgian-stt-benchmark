@@ -1,0 +1,18 @@
+{
+  "id": "whisper_large_v3_turbo",
+  "display_name": "OpenAI Whisper large-v3-turbo (faster-whisper int8)",
+  "family": "whisper",
+  "kind": "open",
+  "repo_or_endpoint": "openai/whisper-large-v3-turbo (faster-whisper: large-v3-turbo)",
+  "version": "large-v3-turbo (CTranslate2 int8)",
+  "params": "809M",
+  "license": "MIT",
+  "commercial_ok": true,
+  "notes": "faster-whisper CPU int8, language='ka', beam_size=1 (greedy, CPU budget), vad_filter=False.",
+  "docs_url": "https://huggingface.co/openai/whisper-large-v3-turbo",
+  "required_env_vars": [],
+  "extra": {},
+  "hardware": "Intel(R) Xeon(R) Processor (8 vCPU, CPU-only)",
+  "run_date": "2026-12-29",
+  "status": "completed"
+}

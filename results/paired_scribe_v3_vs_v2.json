@@ -1,0 +1,32 @@
+{
+ "a": "elevenlabs_scribe_v3",
+ "b": "elevenlabs_scribe_v2",
+ "full": {
+  "n_utts": 979,
+  "wer_a": 0.07205,
+  "wer_b": 0.08885,
+  "diff": -0.0168,
+  "ci95": [
+   -0.02154,
+   -0.0121
+  ],
+  "p_a_not_better": 0.0,
+  "utts_a_better": 323,
+  "utts_b_better": 176,
+  "ties": 480
+ },
+ "no_digits": {
+  "n_utts": 782,
+  "wer_a": 0.07132,
+  "wer_b": 0.07902,
+  "diff": -0.0077,
+  "ci95": [
+   -0.01254,
+   -0.00281
+  ],
+  "p_a_not_better": 0.0008,
+  "utts_a_better": 216,
+  "utts_b_better": 150,
+  "ties": 416
+ }
+}

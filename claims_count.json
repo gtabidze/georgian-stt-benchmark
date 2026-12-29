@@ -1,0 +1,56 @@
+{
+  "tools_surveyed": 15,
+  "list_georgian": 4,
+  "skip_georgian": 11,
+  "list_georgian_tools": [
+    "Fireflies.ai",
+    "Fellow",
+    "Notta",
+    "Plaud"
+  ],
+  "skip_georgian_tools": [
+    "Granola",
+    "Otter.ai",
+    "Fathom",
+    "Read AI",
+    "tl;dv",
+    "Avoma",
+    "Supernormal",
+    "Krisp",
+    "Microsoft Teams Premium / Copilot",
+    "Zoom AI Companion",
+    "Google Meet / Gemini"
+  ],
+  "excluded_tools": [
+    "Tactiq"
+  ],
+  "sources": [
+    {
+      "tool": "Fireflies.ai",
+      "source_url": "https://guide.fireflies.ai/articles/2973706448-learn-about-fireflies-supported-languages",
+      "checked_date": "2026-12-29",
+      "csv_id": "E074"
+    },
+    {
+      "tool": "Fellow",
+      "source_url": "https://help.fellow.ai/en/articles/8514401-supported-languages-for-ai-note-taker",
+      "checked_date": "2026-12-29",
+      "csv_id": "E080"
+    },
+    {
+      "tool": "Notta",
+      "source_url": "https://support.notta.ai/hc/en-us/articles/4403155631131-What-languages-does-Notta-support",
+      "checked_date": "2026-12-29",
+      "csv_id": "E084"
+    },
+    {
+      "tool": "Plaud",
+      "source_url": "https://support.plaud.ai/hc/en-us/articles/53422487420953-Supported-transcription-languages",
+      "checked_date": "2026-12-29",
+      "csv_id": "E094"
+    }
+  ],
+  "source_csv": "enterprise_claims.csv",
+  "source_csv_sha256": "be2933867f1c03bc123c5118899e60f595fc5e864e67c9e83b4778a10372d622",
+  "generated_at": "2026-12-29T23:54:32+04:00"
+}

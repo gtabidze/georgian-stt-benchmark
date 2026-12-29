@@ -1,0 +1,21 @@
+{
+  "id": "openai_gpt4o_transcribe",
+  "display_name": "OpenAI gpt-4o-transcribe",
+  "family": "openai",
+  "kind": "commercial_stub",
+  "repo_or_endpoint": "https://api.openai.com/v1/audio/transcriptions",
+  "version": "gpt-4o-transcribe",
+  "params": "API",
+  "license": "Commercial API",
+  "commercial_ok": true,
+  "notes": "POST /v1/audio/transcriptions with model=gpt-4o-transcribe, language=ka.",
+  "docs_url": "https://platform.openai.com/docs/guides/speech-to-text",
+  "required_env_vars": [
+    "OPENAI_API_KEY"
+  ],
+  "extra": {},
+  "hardware": "Intel(R) Xeon(R) Processor (8 vCPU, CPU-only)",
+  "run_date": "2026-12-29",
+  "status": "skipped_missing_env",
+  "reason": "Skipped (missing env vars: OPENAI_API_KEY)"
+}

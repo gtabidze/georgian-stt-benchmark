@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Mozilla Common Voice Scripted Speech 28.0 - Georgian",
+    "hours": "494.01 recorded, 261.94 validated",
+    "speakers": 3151,
+    "clips": 334228,
+    "license": "CC0-1.0",
+    "url": "https://datacollective.mozillafoundation.org/datasets/cmxnwx54o00fd07o0v5oiuwn9",
+    "checked_at": "2026-12-29",
+    "notes": "Read speech. Release date 12/14/2026, corpus cv-corpus-28.0-2026-12-04. Latest version found."
+  },
+  {
+    "name": "Mozilla Common Voice Spontaneous Speech 6.0 - Georgian",
+    "hours": "1.48 recorded, 0.5 validated",
+    "speakers": 22,
+    "clips": 421,
+    "license": "CC0-1.0",
+    "url": "https://datacollective.mozillafoundation.org/datasets/cmxnwj28m00fk06mnxw7ijzx9",
+    "checked_at": "2026-12-29",
+    "notes": "Spontaneous answers to questions; 191 clips transcribed and validated; no train/dev/test split assigned."
+  },
+  {
+    "name": "Google FLEURS ka_ge",
+    "hours": null,
+    "license": "CC-BY-4.0",
+    "url": "https://huggingface.co/datasets/google/fleurs",
+    "checked_at": "2026-12-29",
+    "notes": "Hours not published for ka. HF datasets-server split sizes: train 1,491 / validation 409 / test 979 rows (2,879 total). NVIDIA card says it used 4 hours of FLEURS Georgian for training. Tembra scored 725 of 979 test utterances (2.16 h)."
+  },
+  {
+    "name": "WorldSpeech ka_ge (disco-eth)",
+    "hours": "206.4",
+    "license": "CC-BY-NC-4.0 overall; source license 'Parliamentary Proceedings' (parliament.ge)",
+    "url": "https://huggingface.co/datasets/disco-eth/WorldSpeech",
+    "checked_at": "2026-12-29",
+    "notes": "Georgian parliamentary speech, human transcribed. Closest public set to formal multi-speaker speech, but not meetings."
+  },
+  {
+    "name": "Peacockery/georgian-asr-corpus-v0",
+    "hours": "145.3",
+    "license": "CC-BY-4.0 (compiled from FLEURS CC-BY-4.0 and Common Voice CC0)",
+    "url": "https://huggingface.co/datasets/Peacockery/georgian-asr-corpus-v0",
+    "checked_at": "2026-12-29",
+    "notes": "Derivative: 92,185 clips from FLEURS ka_ge and Common Voice Georgian (scripted 25.0, spontaneous 3.0). Not new audio."
+  },
+  {
+    "name": "Tembra Georgian YouTube real-world test set",
+    "hours": "2.37",
+    "license": null,
+    "url": "https://huggingface.co/TembraAIPlatform/tembra-georgian-asr",
+    "checked_at": "2026-12-29",
+    "notes": "787 segments, 14 videos from 7 channels: lectures, interviews, podcasts, news, talk shows; references are channels' own manual subtitles. Described on the model card; public download not confirmed. Vendor-built."
+  },
+  {
+    "name": "CHILDES Georgian ISU Corpus (Ilia State University)",
+    "hours": "about 480 hours of recording, in the process of transcription",
+    "license": "restricted (TalkBank rules; citation required)",
+    "url": "https://www.talkbank.org/childes/access/Other/Georgian/ISU.html",
+    "checked_at": "2026-12-29",
+    "notes": "Child language acquisition, 4 children. Not an ASR benchmark."
+  },
+  {
+    "name": "Speech-data/Georgian-Speech-Dataset",
+    "hours": null,
+    "license": "CC-BY-NC-ND-4.0",
+    "url": "https://huggingface.co/datasets/Speech-data/Georgian-Speech-Dataset",
+    "checked_at": "2026-12-29",
+    "notes": "Viewer shows 1 row; hours not published."
+  },
+  {
+    "name": "Meta Omnilingual ASR training data for kat_Geor",
+    "hours": "327.0 training hours",
+    "license": null,
+    "url": "https://github.com/facebookresearch/omnilingual-asr/blob/main/per_language_results_table_7B_llm_asr.csv",
+    "checked_at": "2026-12-29",
+    "notes": "Training hours reported by Meta, not a released Georgian dataset by itself."
+  },
+  {
+    "name": "LDC MATERIAL Georgian-English Language Pack (LDC2025S01)",
+    "hours": "approximately 79",
+    "license": null,
+    "url": "https://catalog.ldc.upenn.edu/LDC2025S01",
+    "checked_at": "2026-12-29",
+    "notes": "Conversational telephone speech; see MATERIAL entry added 29 Dec 2026. Earlier: catalog page unavailable."
+  },
+  {
+    "name": "Deda Ena (foldl/deda-ena)",
+    "hours": "1184.94 with audio (418,971 clips); plus 5019.95 of transcripts without audio",
+    "speakers": null,
+    "license": "non-commercial research; per-source licences (VOA public domain 889.84 h, YouTube CC BY 4.0, others)",
+    "url": "https://huggingface.co/datasets/foldl/deda-ena",
+    "checked_at": "2026-12-29",
+    "notes": "All transcripts are machine labels from Omnilingual ASR CTC 7B, not human-verified. Largest source: Voice of America Georgian. Manifests index GPB 2280.20 h, Constitutional Court 668.10 h, parliament 315.71 h without audio. Created 2026-12-04."
+  },
+  {
+    "name": "YODAS v3.1 Georgian folder (espnet/yodas3.1, data/ka)",
+    "hours": "103.16 across 230 videos (counted by us from metadata; 100.86 h automatic captions, 2.3 h uploader subtitles)",
+    "speakers": null,
+    "license": "CC-BY-3.0 content; repo card license field cc-by-4.0",
+    "url": "https://huggingface.co/datasets/espnet/yodas3.1",
+    "checked_at": "2026-12-29",
+    "notes": "YouTube. Crawled separately from YODAS v1/v2, no overlap per card. lukab used 59.2 of 66.1 h after filtering."
+  },
+  {
+    "name": "YODAS v2.1 Georgian (ka000)",
+    "hours": "38.84 across 354 videos (counted by us from duration files)",
+    "speakers": null,
+    "license": "CC-BY-3.0 content; repo card cc-by-4.0",
+    "url": "https://huggingface.co/datasets/espnet/yodas2.1",
+    "checked_at": "2026-12-29",
+    "notes": "Long-form YouTube. Same recordings as YODAS v1.1 in video-level format; do not add the two."
+  },
+  {
+    "name": "YODAS v1.1 Georgian (ka000)",
+    "hours": "26.97 of segmented clips, 20,537 segments (counted by us)",
+    "speakers": null,
+    "license": "CC-BY-3.0 content; repo card cc-by-4.0",
+    "url": "https://huggingface.co/datasets/espnet/yodas1.1",
+    "checked_at": "2026-12-29",
+    "notes": "Segmented version of the same recordings as YODAS v2.1."
+  },
+  {
+    "name": "VoxLingua107 Georgian",
+    "hours": "98",
+    "speakers": null,
+    "license": "CC-BY-4.0 (copyright remains with video owners)",
+    "url": "https://cs.taltech.ee/staff/tanel.alumae/data/voxlingua107/",
+    "checked_at": "2026-12-29",
+    "notes": "YouTube speech for spoken language identification; no transcripts."
+  },
+  {
+    "name": "IARPA Babel Georgian Language Pack (LDC2016S12)",
+    "hours": "approximately 190",
+    "speakers": null,
+    "license": "LDC licence agreements (for-profit, not-for-profit, non-member)",
+    "url": "https://catalog.ldc.upenn.edu/LDC2016S12",
+    "checked_at": "2026-12-29",
+    "notes": "Conversational and scripted telephone speech collected 2014-2015, with transcripts. Eastern and Western dialect regions. Catalog page under maintenance on 29 Dec 2026; read from web archive copy of 1 Dec 2026."
+  },
+  {
+    "name": "MATERIAL Georgian-English Language Pack (LDC2025S01)",
+    "hours": "approximately 79",
+    "speakers": null,
+    "license": "LDC MATERIAL Georgian-English agreements",
+    "url": "https://catalog.ldc.upenn.edu/LDC2025S01",
+    "checked_at": "2026-12-29",
+    "notes": "Conversational telephone speech, 8 kHz A-law; transcripts cover about half the speech. Read from web archive copy of 18 Aug 2026. Supersedes earlier note that the page could not be verified."
+  },
+  {
+    "name": "Basis Conversations 1500, Georgian part",
+    "hours": "31.4 before filtering; 13.2 kept by lukab",
+    "speakers": "89 (77 train, 12 held out), per lukab card",
+    "license": "gated, basis-data-license-1.0",
+    "url": "https://huggingface.co/datasets/basis-ai/basis-conversations-1500",
+    "checked_at": "2026-12-29",
+    "notes": "App-call conversations, one track per speaker, machine transcripts. Also tagged Megrelian (xmf). Hours and speakers are lukab's figures; card itself not readable without access."
+  },
+  {
+    "name": "Multilingual LibriSpeech (OpenSLR 94)",
+    "hours": "none for Georgian",
+    "speakers": null,
+    "license": "CC BY 4.0",
+    "url": "https://www.openslr.org/94/",
+    "checked_at": "2026-12-29",
+    "notes": "8 languages: English, German, Dutch, Spanish, French, Italian, Portuguese, Polish. Georgian not included."
+  },
+  {
+    "name": "OpenSLR index",
+    "hours": "none for Georgian",
+    "speakers": null,
+    "license": null,
+    "url": "https://www.openslr.org/resources.php",
+    "checked_at": "2026-12-29",
+    "notes": "No Georgian resource listed. SLR153, cited by a community list as Georgian crowd-sourced speech, is an Armenian news text corpus."
+  },
+  {
+    "name": "Megrelian Language Corpus (Ilia State)",
+    "hours": null,
+    "speakers": null,
+    "license": null,
+    "url": "https://aclanthology.org/2026.lrec-1.255/",
+    "checked_at": "2026-12-29",
+    "notes": "Text corpus, 97,691 tokens, IPA transcription, fieldwork 2022-2024. Not an ASR set."
+  },
+  {
+    "name": "Georgian National Corpus (GNC) and dialect subcorpora GDC, SSGG",
+    "hours": null,
+    "speakers": null,
+    "license": "not checked",
+    "url": "https://clarino.uib.no/gnc",
+    "checked_at": "2026-12-29",
+    "notes": "Includes oral samples and two subcorpora of transcribed dialect recordings. Hours and audio access for ASR not found."
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "id": "mms_1b_all",
+  "display_name": "Meta MMS-1b-all (kat adapter)",
+  "family": "mms",
+  "kind": "open",
+  "repo_or_endpoint": "facebook/mms-1b-all",
+  "version": "3d33597edbdaaba14a8e858e2c8caa76e3cec0cd",
+  "params": "1B",
+  "license": "CC-BY-NC-4.0",
+  "commercial_ok": false,
+  "notes": "Non-commercial (CC-BY-NC-4.0). Uses kat CTC adapter.",
+  "docs_url": "https://huggingface.co/facebook/mms-1b-all",
+  "required_env_vars": [],
+  "extra": {},
+  "hardware": "Intel(R) Xeon(R) Processor (8 vCPU, CPU-only)",
+  "run_date": "2026-12-29",
+  "status": "completed"
+}

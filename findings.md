@@ -1,0 +1,31 @@
+# Georgian speech-to-text: state of the field (checked 29 Dec 2026)
+
+All figures below were read on the linked source page on 29 Dec 2026. "Tembra eval" means the November 2026 comparison published by Tembra AI, a Georgian ASR vendor that competes with the systems it measured: [Tembra Georgian ASR model card](https://huggingface.co/TembraAIPlatform/tembra-georgian-asr).
+
+## Key findings
+
+1. **Georgian is well served by the big clouds, but not by all of them.** Georgian (ka-GE) is supported by Google Cloud STT on Chirp, Chirp 2 and Chirp 3 ([Google](https://docs.cloud.google.com/speech-to-text/docs/speech-to-text-supported-languages)), Azure ([Microsoft](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support)), Amazon Transcribe, batch and streaming ([AWS](https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html)), Deepgram Nova-3 ([Deepgram](https://developers.deepgram.com/docs/models-languages-overview)), AssemblyAI Universal-2 ([AssemblyAI](https://www.assemblyai.com/docs/speech-to-text/supported-languages)) and Gemini Transcribe 1 ([Google AI](https://ai.google.dev/gemini-api/docs/transcribe)). Georgian is **not** listed by Speechmatics ([docs](https://docs.speechmatics.com/speech-to-text/languages)) or Soniox ([docs](https://docs.soniox.com/stt/concepts/supported-languages)). NVIDIA's multilingual Canary-1b-v2 and Parakeet-tdt-0.6b-v3 cover 25 European languages, and Georgian is not one of them ([Canary card](https://huggingface.co/nvidia/canary-1b-v2)).
+
+2. **On read speech the leaders sit within about one point of each other.** In the Tembra eval, the average of FLEURS and Common Voice 22 is Tembra 6.57%, Scribe v2 6.86%, Chirp 3 7.11% and NVIDIA stt_ka 7.71%. The 95% confidence intervals overlap: Tembra 6.07–7.11, Scribe v2 6.34–7.44. So "Tembra leads" is not statistically established by its own table. Chirp 3 has the best FLEURS score (6.56%), and NVIDIA has the best Common Voice 22 score (4.29%), but NVIDIA trained on Common Voice 17 data that overlaps that sample ([Tembra eval](https://huggingface.co/TembraAIPlatform/tembra-georgian-asr)).
+
+3. **Real-world audio is where the gaps open.** On Tembra's Georgian YouTube set (lectures, interviews, podcasts, news), Scribe v2 scores 11.00%, Tembra 11.55%, Chirp 3 16.13% and NVIDIA stt_ka 24.11%. That is roughly 1.5–2× the read-speech error for the commercial leaders ([Tembra eval](https://huggingface.co/TembraAIPlatform/tembra-georgian-asr)). A community Whisper fine-tune reports the same pattern: 3.85% on held-out Common Voice validation against 27.96% on out-of-domain narration ([MEI card](https://huggingface.co/tabluka90/georgian-whisper-medium-MEI)).
+
+4. **The open vs closed gap depends on the model.** NVIDIA's dedicated Georgian FastConformer (CC-BY-4.0) is close to the commercial APIs on read speech. The general multilingual open models are far behind: Omnilingual CTC 1B v2 averages 17.16%, MMS-1B-all 23.18%, and Whisper large-v3 67.76% ([Tembra eval](https://huggingface.co/TembraAIPlatform/tembra-georgian-asr)). A fine-tuned Whisper, BuzzASR Georgian, still has 43.72% WER on FLEURS ([BuzzASR](https://huggingface.co/BuzzASR/georgian)).
+
+5. **On-device Georgian ASR now exists at about 35 MiB.** Telegram's TinyASR Georgian pack is shared with Armenian (ka-hy, 35.1 MiB) and is GPL-3.0-or-later. The card reports 13.2% WER on FLEURS and 8.6% on Common Voice 17 ([TinyASR card](https://huggingface.co/TelegramMessenger/TinyASR)). These are the vendor's own numbers, and no third party has re-measured them.
+
+6. **Vendor marketing numbers conflict with third-party measurements.** ElevenLabs' Georgian page says Scribe reaches "3.1%" WER on FLEURS and "5.5%" on Common Voice. The same page's table lists Scribe v1 at 10.9% on FLEURS, and its FAQ puts Georgian in the ">10% to ≤25%" band ([ElevenLabs Georgian](https://elevenlabs.io/speech-to-text/georgian)). The Tembra eval measured Scribe v2 at 7.27% on FLEURS.
+
+7. **Scribe v3 has no published Georgian number.** Scribe v3 launched on 10 Nov 2026 with a claimed 27% WER reduction versus v2 across 102 languages, measured on an internal FLEURS version ([ElevenLabs blog](https://elevenlabs.io/blog/scribe-v3)). No Georgian-specific v3 figure was found.
+
+8. **Public Georgian data is mostly read speech.** Common Voice Scripted 28.0 ka has 494.01 h recorded and 261.94 h validated ([MDC](https://datacollective.mozillafoundation.org/datasets/cmxnwx54o00fd07o0v5oiuwn9)). Common Voice Spontaneous 6.0 ka has only 0.5 h validated ([MDC](https://datacollective.mozillafoundation.org/datasets/cmxnwj28m00fk06mnxw7ijzx9)). WorldSpeech has 206.4 h of Georgian parliamentary speech ([WorldSpeech](https://huggingface.co/datasets/disco-eth/WorldSpeech)). **Not measured anywhere found:** Georgian–English code-switching, meeting speech, and diarization accuracy on Georgian. Google's ka-GE rows for Chirp, Chirp 2 and Chirp 3 do not mark speaker diarization as supported, while en-US on Chirp 3 does (checked in the page HTML).
+
+## Caveats
+
+- **Who measured it.** Most cross-vendor numbers come from Tembra, a competitor. Its method, clip lists and scoring script are published, but no neutral party has reproduced them. ElevenLabs' numbers are its own.
+- **Test subsets differ.** Tembra scored 725 of 979 FLEURS test utterances, dropping those whose reference has digits or Latin words, and a 2,000-clip sample of the 13,104-clip Common Voice 22 test. NVIDIA's card reports the full CV17 and FLEURS test sets. TinyASR reports CV17. These are not interchangeable.
+- **Normalization differs.** Tembra keeps Georgian letters only, folds Mtavruli to Mkhedruli and removes punctuation. Other vendors do not state their normalization. ElevenLabs itself warns that results measured differently are not comparable.
+- **FLEURS vs Common Voice.** FLEURS is clean read sentences, and Common Voice is crowd-recorded read speech. Neither is conversational, meeting or code-switched speech.
+- **Training overlap.** NVIDIA trained on Common Voice 17 and FLEURS train/dev. Commercial training data is undisclosed.
+- **CER vs WER.** Meta reports CER 1.9 for Omnilingual 7B on kat_Geor, which cannot be compared with WER.
+- **Prices** are list prices in USD and change often. Some are derived from per-minute rates (Google ×60, AWS ×60).

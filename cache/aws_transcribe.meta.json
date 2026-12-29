@@ -1,0 +1,23 @@
+{
+  "id": "aws_transcribe",
+  "display_name": "AWS Transcribe (ka-GE)",
+  "family": "aws-transcribe",
+  "kind": "commercial_stub",
+  "repo_or_endpoint": "https://transcribe.<region>.amazonaws.com",
+  "version": "aws-transcribe-ka-GE",
+  "params": "API",
+  "license": "Commercial API",
+  "commercial_ok": true,
+  "notes": "Georgian (ka-GE) confirmed for batch & streaming* on live AWS Transcribe docs. Requires AWS_TRANSCRIBE_S3_BUCKET for batch.",
+  "docs_url": "https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html",
+  "required_env_vars": [
+    "AWS_ACCESS_KEY_ID",
+    "AWS_SECRET_ACCESS_KEY",
+    "AWS_REGION"
+  ],
+  "extra": {},
+  "hardware": "Intel(R) Xeon(R) Processor (8 vCPU, CPU-only)",
+  "run_date": "2026-12-29",
+  "status": "skipped_missing_env",
+  "reason": "Skipped (missing env vars: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION)"
+}

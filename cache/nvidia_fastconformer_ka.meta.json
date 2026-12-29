@@ -1,0 +1,18 @@
+{
+  "id": "nvidia_fastconformer_ka",
+  "display_name": "NVIDIA FastConformer Hybrid Large (ka)",
+  "family": "fastconformer",
+  "kind": "open",
+  "repo_or_endpoint": "nvidia/stt_ka_fastconformer_hybrid_large_pc",
+  "version": "bdfd7871e0574001e650e741d6201d40205db6bb (onnx: 00084a83)",
+  "params": "115M",
+  "license": "CC-BY-4.0",
+  "commercial_ok": true,
+  "notes": "fp32 ONNX transducer export via sherpa-onnx. Base model trained on Common Voice + FLEURS train.",
+  "docs_url": "https://huggingface.co/nvidia/stt_ka_fastconformer_hybrid_large_pc",
+  "required_env_vars": [],
+  "extra": {},
+  "hardware": "Intel(R) Xeon(R) Processor (8 vCPU, CPU-only)",
+  "run_date": "2026-12-29",
+  "status": "completed"
+}

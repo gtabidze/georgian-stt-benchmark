@@ -1,0 +1,43 @@
+{
+ "a": "gigaam_multilingual_v2",
+ "b": "elevenlabs_scribe_v3",
+ "method": "sentence-cluster paired bootstrap: clusters (FLEURS sentence id) resampled with replacement; corpus WER difference (a - b) recomputed per resample; percentile 95% CI",
+ "resamples": 10000,
+ "seed": 42,
+ "full": {
+  "n_utts": 979,
+  "n_sentence_clusters": 350,
+  "wer_a": 0.08458,
+  "wer_b": 0.07205,
+  "diff": 0.01253,
+  "ci95": [
+   0.00435,
+   0.0216
+  ],
+  "p_a_not_better": 0.999,
+  "utts_a_better": 228,
+  "utts_b_better": 278,
+  "utts_tied": 473,
+  "clusters_a_better": 133,
+  "clusters_b_better": 126,
+  "clusters_tied": 91
+ },
+ "no_digits": {
+  "n_utts": 782,
+  "n_sentence_clusters": 280,
+  "wer_a": 0.05842,
+  "wer_b": 0.07132,
+  "diff": -0.01291,
+  "ci95": [
+   -0.01835,
+   -0.00758
+  ],
+  "p_a_not_better": 0.0,
+  "utts_a_better": 216,
+  "utts_b_better": 121,
+  "utts_tied": 445,
+  "clusters_a_better": 127,
+  "clusters_b_better": 64,
+  "clusters_tied": 89
+ }
+}

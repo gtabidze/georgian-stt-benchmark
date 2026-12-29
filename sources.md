@@ -1,0 +1,78 @@
+# Sources (all checked 29 Dec 2026, Tbilisi time)
+
+- https://huggingface.co/TembraAIPlatform/tembra-georgian-asr
+- https://huggingface.co/TembraAIPlatform/tembra-georgian-asr/resolve/main/results.json
+- https://huggingface.co/TembraAIPlatform/tembra-asr-low-resource
+- https://tembra.ai
+- https://tembra.ai/api/pricing
+- https://elevenlabs.io/blog/scribe-v3
+- https://elevenlabs.io/speech-to-text/georgian
+- https://elevenlabs.io/pricing/api
+- https://elevenlabs.io/docs/overview/models
+- https://elevenlabs.io/docs/api-reference/speech-to-text/convert
+- https://soundbytes.news/elevenlabs-scribe-v3-makes-27-fewer-word-errors-in-102-languages/ (secondary news; not used for numbers)
+- https://docs.cloud.google.com/speech-to-text/docs/speech-to-text-supported-languages
+- https://cloud.google.com/speech-to-text/pricing
+- https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support
+- https://azure.microsoft.com/en-us/pricing/details/speech/
+- https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html
+- https://aws.amazon.com/transcribe/pricing/
+- https://deepgram.com/product/speech-to-text/georgian
+- https://developers.deepgram.com/docs/models-languages-overview
+- https://developers.deepgram.com/changelog/2026/11/24
+- https://deepgram.com/pricing
+- https://www.assemblyai.com/languages/georgian
+- https://www.assemblyai.com/docs/speech-to-text/supported-languages
+- https://www.assemblyai.com/pricing
+- https://docs.speechmatics.com/speech-to-text/languages
+- https://docs.soniox.com/stt/concepts/supported-languages
+- https://docs.soniox.com/translation/supported-languages
+- https://soniox.com/speech-to-text
+- https://developers.openai.com/api/docs/guides/transcription
+- https://developers.openai.com/api/docs/guides/speech-to-text
+- https://developers.openai.com/api/docs/models/gpt-4o-transcribe
+- https://developers.openai.com/api/docs/pricing
+- https://raw.githubusercontent.com/openai/whisper/main/whisper/tokenizer.py
+- https://huggingface.co/openai/whisper-large-v3
+- https://huggingface.co/openai/whisper-large-v3-turbo
+- https://ai.google.dev/gemini-api/docs/transcribe
+- https://ai.google.dev/gemini-api/docs/pricing
+- https://asr.ge/
+- https://www.mlmind.io/services/georgian-language-ai (integrator, no numbers)
+- https://huggingface.co/nvidia/stt_ka_fastconformer_hybrid_large_pc
+- https://huggingface.co/nvidia/canary-1b-v2
+- https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+- https://huggingface.co/EchoesML/Georgian-NeMo
+- https://huggingface.co/LeonardoDaviti/Georgian-NeMo-GGUF
+- https://huggingface.co/TelegramMessenger/TinyASR
+- https://rits.shanghai.nyu.edu/ai/telegram-open-sources-tinyasr-35-mb-speech-models-for-75-languages/ (secondary)
+- https://github.com/facebookresearch/omnilingual-asr
+- https://raw.githubusercontent.com/facebookresearch/omnilingual-asr/main/per_language_results_table_7B_llm_asr.csv
+- https://huggingface.co/facebook/omniASR-CTC-1B
+- https://huggingface.co/hf-audio/omniasr-ctc-1b-v2
+- https://huggingface.co/facebook/mms-1b-all
+- https://huggingface.co/facebook/seamless-m4t-v2-large
+- https://huggingface.co/BuzzASR/georgian
+- https://huggingface.co/tabluka90/georgian-whisper-medium-MEI
+- https://huggingface.co/max-iot/moonshine-base-georgian-v1
+- https://huggingface.co/sammy786/wav2vec2-xlsr-georgian
+- https://huggingface.co/infinitejoy/wav2vec2-large-xls-r-300m-georgian
+- https://huggingface.co/xsway/wav2vec2-large-xlsr-georgian
+- https://huggingface.co/pavle-tsotskolauri/wav2vec2-large-xls-r-2b-georgian-v0.1
+- https://huggingface.co/m3hrdadfi/wav2vec2-large-xlsr-georgian
+- https://huggingface.co/RaphaelKalandadze/wav2vec2-large-xls-r-300m-georgian-large
+- https://qwenaudio.github.io/qwen-audio-3.1-asr/
+- https://datacollective.mozillafoundation.org/datasets/cmxnwx54o00fd07o0v5oiuwn9
+- https://datacollective.mozillafoundation.org/datasets/cmxnwj28m00fk06mnxw7ijzx9
+- https://datacollective.mozillafoundation.org/datasets?q=georgian
+- https://huggingface.co/datasets/google/fleurs
+- https://datasets-server.huggingface.co/size?dataset=google/fleurs&config=ka_ge
+- https://arxiv.org/abs/2205.12446
+- https://huggingface.co/datasets/disco-eth/WorldSpeech
+- https://huggingface.co/datasets/Peacockery/georgian-asr-corpus-v0
+- https://huggingface.co/datasets/Speech-data/Georgian-Speech-Dataset
+- https://www.talkbank.org/childes/access/Other/Georgian/ISU.html
+- https://catalog.ldc.upenn.edu/LDC2025S01 (unavailable: maintenance page)
+- https://easygeorgian.com/blog/how-well-does-ai-speak-georgian/ (text benchmark, not ASR; not used)
+
+Raw page captures are in ./raw/.

@@ -1,0 +1,21 @@
+{
+  "id": "deepgram_nova3",
+  "display_name": "Deepgram Nova-3 (ka)",
+  "family": "deepgram",
+  "kind": "commercial_stub",
+  "repo_or_endpoint": "https://api.deepgram.com/v1/listen",
+  "version": "nova-3",
+  "params": "API",
+  "license": "Commercial API",
+  "commercial_ok": true,
+  "notes": "Georgian (ka, ka-GE) confirmed in Nova-3 monolingual language table on live Deepgram docs.",
+  "docs_url": "https://developers.deepgram.com/docs/models-languages-overview",
+  "required_env_vars": [
+    "DEEPGRAM_API_KEY"
+  ],
+  "extra": {},
+  "hardware": "Intel(R) Xeon(R) Processor (8 vCPU, CPU-only)",
+  "run_date": "2026-12-29",
+  "status": "skipped_missing_env",
+  "reason": "Skipped (missing env vars: DEEPGRAM_API_KEY)"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "lukab_omniasr_ctc_1b",
+  "display_name": "lukab/ka-omniasr-ctc-1b (975M)",
+  "family": "omnilingual-asr",
+  "kind": "open",
+  "repo_or_endpoint": "lukab/ka-omniasr-ctc-1b",
+  "version": "bc4cbc39fd7035ae62d3889c955f10718541abd3",
+  "params": "975M",
+  "license": "Apache-2.0",
+  "commercial_ok": true,
+  "notes": "Fine-tuned from Meta Omnilingual ASR CTC 1B v2 on 501h Georgian incl. FLEURS train.",
+  "docs_url": "https://huggingface.co/lukab/ka-omniasr-ctc-1b",
+  "required_env_vars": [],
+  "extra": {},
+  "hardware": "Intel(R) Xeon(R) Processor (8 vCPU, CPU-only)",
+  "run_date": "2026-12-29",
+  "status": "completed"
+}

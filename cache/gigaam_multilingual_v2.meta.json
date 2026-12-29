@@ -1,0 +1,18 @@
+{
+  "id": "gigaam_multilingual_v2",
+  "display_name": "GigaAM Multilingual v2 (776M, RNN-T)",
+  "family": "gigaam",
+  "kind": "open",
+  "repo_or_endpoint": "ai-sage/GigaAM-Multilingual-v2",
+  "version": "c21483b5e185ff32f6fb2e2c801f92f4e7fbfee8",
+  "params": "776M",
+  "license": "MIT",
+  "commercial_ok": true,
+  "notes": "CPU fp32, full-context transcribe, language='ka', raw (unformatted) RNN-T head. Clips over 30 s use transcribe_longform (VAD). Telegram TinyASR benchmark page reports 6.16 WER on 400 FLEURS Georgian clips (vendor-run, unreproduced).",
+  "docs_url": "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2",
+  "required_env_vars": [],
+  "extra": {},
+  "hardware": "Intel(R) Xeon(R) Processor (8 vCPU, CPU-only)",
+  "run_date": "2026-12-29",
+  "status": "completed"
+}

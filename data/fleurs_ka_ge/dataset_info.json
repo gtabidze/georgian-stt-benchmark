@@ -1,0 +1,17 @@
+{
+  "dataset": "google/fleurs",
+  "config": "ka_ge",
+  "split": "test",
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "test_tsv_sha256": "3794232660b992556ba41662131ca24733a3bdb660ac23491ff3ab1498b98b02",
+  "n_utts_full": 979,
+  "audio_seconds_full": 11053.5,
+  "audio_hours_full": 3.0704,
+  "n_utts_no_digits": 782,
+  "audio_seconds_no_digits": 8547.54,
+  "audio_hours_no_digits": 2.3743,
+  "sample_rates": [
+    16000
+  ],
+  "reference_column": "raw_transcription (col 2 of test.tsv)"
+}

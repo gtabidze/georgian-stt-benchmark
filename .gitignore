@@ -1,0 +1,38 @@
+# Audio is never committed: FLEURS audio is downloaded by prepare_data.py.
+data/**/audio/
+*.wav
+*.flac
+*.mp3
+*.opus
+*.ogg
+*.m4a
+*.webm
+*.tar
+*.tar.gz
+*.parquet
+
+# Common Voice / Mozilla Data Collective data must not be re-hosted.
+data/cv_*/
+
+# Model weights and native libraries (download separately)
+tools/
+bin/
+*.safetensors
+*.onnx
+*.tzf
+*.tzf.gz
+*.so
+
+# Environments, caches, logs, secrets
+venv/
+.venv/
+__pycache__/
+*.pyc
+.cache/
+logs/
+*.log
+.env
+.env.*
+.secrets/
+*.pem
+*credentials*.json

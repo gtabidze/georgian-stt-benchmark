@@ -1,0 +1,18 @@
+# Extra packages used to RUN models (not needed to re-score the cached outputs).
+# Versions are the ones installed in the benchmark environment on 2026-12-29.
+-r requirements.txt
+requests==2.34.2
+torch==2.16.0
+torchaudio==2.11.1
+transformers==5.27.1
+faster-whisper==1.2.1
+sherpa-onnx==2.0.4
+safetensors==0.8.0
+sentencepiece==0.2.3
+
+# gigaam_multilingual_v2 needs transformers<5 (its model card); with transformers 5.27.1
+# loading fails with a meta-device error. It was run in a separate virtualenv with:
+#   transformers==4.57.6  torch==2.16.0  torchaudio==2.11.1  sentencepiece==0.2.3  omegaconf==2.4.0
+#
+# Commercial API adapters that were not run need their own SDKs only if you run them
+# (for example boto3 for aws_transcribe, google-cloud-speech for google_chirp).

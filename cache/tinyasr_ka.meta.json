@@ -1,0 +1,18 @@
+{
+  "id": "tinyasr_ka",
+  "display_name": "Telegram TinyASR (ka-hy INT4)",
+  "family": "tinyasr",
+  "kind": "open",
+  "repo_or_endpoint": "TelegramMessenger/TinyASR (models/ka-hy.tzf.gz)",
+  "version": "fd84d0d9d53869464859e521b7e783ddae89f056",
+  "params": "~32 MiB INT4 (~40 MB unpacked)",
+  "license": "Apache-2.0",
+  "commercial_ok": true,
+  "notes": "Relicensed GPL-3.0 -> Apache-2.0 on 2026-12-29 (HF commit 044d057f3a); weights identical to benchmarked revision fd84d0d9. Full-context file mode, beam=4, lang=ka.",
+  "docs_url": "https://huggingface.co/TelegramMessenger/TinyASR",
+  "required_env_vars": [],
+  "extra": {},
+  "hardware": "Intel(R) Xeon(R) Processor (8 vCPU, CPU-only)",
+  "run_date": "2026-12-29",
+  "status": "completed"
+}

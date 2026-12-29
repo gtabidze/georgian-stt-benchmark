@@ -1,0 +1,8 @@
+{
+  "hard_cap_seconds": 25200.0,
+  "total_billed_seconds": 22107.0,
+  "by_model": {
+    "elevenlabs_scribe_v3": 11053.5,
+    "elevenlabs_scribe_v2": 11053.5
+  }
+}
